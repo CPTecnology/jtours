@@ -1,0 +1,28 @@
+import Hero from "../components/home/Hero";
+import DestinationsSection from "../components/home/DestinationsSection";
+import ExperienceCategories from "../components/home/ExperienceCategories";
+import ExperiencesSection from "../components/home/ExperiencesSection";
+import FinalCTA from "../components/home/FinalCTA";
+import GallerySection from "../components/home/GallerySection";
+import StorySection from "../components/home/StorySection";
+import TrustSection from "../components/home/TrustSection";
+import TurtleSection from "../components/home/TurtleSection";
+
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <section className="px-6 py-24 md:px-25">
+        <ExperienceCategories />
+        <ExperiencesSection />
+      </section>
+
+      <StorySection />
+        <TurtleSection />
+        <DestinationsSection />
+        <TrustSection />
+        <GallerySection />
+      <FinalCTA />
+    </>
+  );
+}
