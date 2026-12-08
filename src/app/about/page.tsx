@@ -15,8 +15,9 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "@/src/app/context/LanguageContext";
+import FinalCTA from "@/src/components/home/FinalCTA";
 const IMAGES = {
-  story: "/images/hero/sobre.jpg",
+  story: "https://res.cloudinary.com/lveanbak/image/upload/v1796770425/site-assets/images/hero/sobre.jpg",
   turtles: "/images/experiences/tartarugas.jpg",
 };
 
@@ -95,6 +96,7 @@ export default function AboutPage() {
   const currentTab = tabs.find((t) => t.id === activeTab) ?? tabs[0];
 
   return (
+    <>
     <main className="min-h-screen bg-[#faf7f0] text-[#103d32] px-6 py-14 md:px-15">
       {/* HERO ÚNICO: EDITORIAL SPLIT-SCREEN COM CARTÃO FLUTUANTE */}
       <section className="px-5 pb-16 pt-28 sm:px-6 md:px-10 md:pb-24 md:pt-36">
@@ -171,7 +173,7 @@ export default function AboutPage() {
             >
               <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl">
                 <Image
-                  src="/images/logo/logoo.png"
+                  src="https://res.cloudinary.com/lveanbak/image/upload/v1796770428/site-assets/images/logo/logoo.png"
                   alt="Logótipo J&Tour"
                   width={56}
                   height={56}
@@ -306,6 +308,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      
     </main>
+    <FinalCTA/>
+    </>
   );
 }

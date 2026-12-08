@@ -86,7 +86,7 @@ export default function Footer() {
                 }
               >
                 <Image
-                  src="/images/logo/logoo.png"
+                  src="https://res.cloudinary.com/lveanbak/image/upload/v1796770428/site-assets/images/logo/logoo.png"
                   alt="J&Tour"
                   width={160}
                   height={68}

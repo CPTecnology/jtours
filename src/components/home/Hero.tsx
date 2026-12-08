@@ -22,7 +22,7 @@ export default function Hero() {
         poster="/video/maio.mp4"
         className="absolute inset-0 h-full w-full object-cover"
       >
-        <source src="/videos/maio.mp4" type="video/mp4" />O teu navegador não
+        <source src="https://res.cloudinary.com/lveanbak/video/upload/v1796770487/site-assets/videos/maio.mp4" type="video/mp4" />O teu navegador não
         suporta a reprodução de vídeos
         
       </video>

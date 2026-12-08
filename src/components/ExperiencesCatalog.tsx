@@ -15,6 +15,7 @@ import {
 
 import { experiences } from "@/src/data/experiences";
 import { useLanguage } from "@/src/app/context/LanguageContext";
+import FinalCTA from "./home/FinalCTA";
 
 const categories = [
   "Todas",
@@ -75,8 +76,10 @@ export default function ExperiencesCatalog() {
     <main className="overflow-hidden bg-[#fbfaf7]">
       {/* HERO */}
       <section className="relative flex min-h-[540px] items-end overflow-hidden bg-[#103d32] md:min-h-[650px]">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-t from-[#f5f1e7]/70 to-transparent" />
+
         <Image
-          src="/images/hero/experiences.jpg"
+          src="https://res.cloudinary.com/lveanbak/image/upload/v1796770355/site-assets/images/gallery/fund22.png"
           alt="Paisagem natural da Ilha do Maio"
           fill
           priority
@@ -176,102 +179,112 @@ export default function ExperiencesCatalog() {
           </div>
         </div>
 
-        {/* CARTÕES */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.3 }}
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {filteredExperiences.map((experience, index) => (
-              <motion.article
-                key={experience.slug}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{
-                  duration: 0.55,
-                  delay: index * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{ y: -7 }}
-                className="group overflow-hidden rounded-[26px] border border-[#e9e5dc] bg-white shadow-sm transition-shadow duration-500 hover:shadow-2xl hover:shadow-[#103d32]/10"
-              >
-                <Link
-                  href={`/experiences/${experience.slug}`}
-                  className="block"
-                >
-                  <div className="relative h-[240px] overflow-hidden sm:h-[260px]">
-                    <Image
-                      src={experience.image}
-                      alt={experience.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
+        
+{/* CARTÕES */}
+<AnimatePresence mode="wait">
+  <motion.div
+    key={activeCategory}
+    initial={{ opacity: 0, y: 15 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -12 }}
+    transition={{ duration: 0.3 }}
+    className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+  >
+    {filteredExperiences.map((experience, index) => (
+      <motion.article
+        key={experience.slug}
+        initial={{ opacity: 0, y: 35 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{
+          duration: 0.55,
+          delay: index * 0.08,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        whileHover={{ y: -7 }}
+        className="group overflow-hidden rounded-[26px] border border-[#e9e5dc] bg-white shadow-sm transition-shadow duration-500 hover:shadow-2xl hover:shadow-[#103d32]/10"
+      >
+        {/* IMAGEM */}
+        <Link
+          href={`/experiences/${experience.slug}`}
+          className="block"
+        >
+          <div className="relative h-[240px] overflow-hidden sm:h-[260px]">
+            <Image
+              src={experience.image}
+              alt={experience.title}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-110"
+            />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071e18]/80 via-transparent to-black/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#071e18]/80 via-transparent to-black/10" />
 
-                    <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-[#103d32]/75 px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                      {experience.category}
-                    </span>
+            <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-[#103d32]/75 px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+              {experience.category}
+            </span>
 
-                    <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 text-[10px] font-semibold text-white">
-                      <span className="flex items-center gap-1.5">
-                        <Clock3 size={13} className="text-[#e6c65c]" />
-                        {experience.duration}
-                      </span>
+            <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 text-[10px] font-semibold text-white">
+              <span className="flex items-center gap-1.5">
+                <Clock3 size={13} className="text-[#e6c65c]" />
+                {experience.duration}
+              </span>
 
-                      <span className="rounded-full bg-[#d8bd55] px-3 py-1.5 font-bold text-[#103d32]">
-                        {experience.price}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
+              <span className="rounded-full bg-[#d8bd55] px-3 py-1.5 font-bold text-[#103d32]">
+                {isEnglish ? "From" : "Desde"} €
+                {Math.min(
+                  ...experience.prices.map((price) => price.amount)
+                )}
+              </span>
+            </div>
+          </div>
+        </Link>
 
-                <div className="p-5 sm:p-6">
-                  <p className="flex items-center gap-2 text-[11px] text-[#728077]">
-                    <MapPin size={13} className="shrink-0 text-[#a68b36]" />
-                    {experience.location}
-                  </p>
+        {/* CONTEÚDO */}
+        <div className="p-5 sm:p-6">
+          <p className="flex items-center gap-2 text-[11px] text-[#728077]">
+            <MapPin size={13} className="shrink-0 text-[#a68b36]" />
+            {experience.location}
+          </p>
 
-                  <h3 className="mt-3 font-serif text-xl font-bold leading-snug text-[#103d32] transition-colors group-hover:text-[#a68b36] sm:text-2xl">
-                    {experience.title}
-                  </h3>
+          <Link href={`/experiences/${experience.slug}`}>
+            <h3 className="mt-3 font-serif text-xl font-bold leading-snug text-[#103d32] transition-colors group-hover:text-[#a68b36] sm:text-2xl">
+              {experience.title}
+            </h3>
+          </Link>
 
-                  <p className="mt-3 min-h-[52px] text-sm leading-6 text-[#6d7971]">
-                    {experience.subtitle}
-                  </p>
+          <p className="mt-3 min-h-[52px] text-sm leading-6 text-[#6d7971]">
+            {experience.subtitle}
+          </p>
 
-                  <div className="mt-5 flex items-center gap-2 border-t border-[#eeeae2] pt-4 text-[11px] text-[#64736a]">
-                    <Users size={14} className="text-[#a68b36]" />
-                    {experience.participants}
-                  </div>
+          <div className="mt-5 flex items-center gap-2 border-t border-[#eeeae2] pt-4 text-[11px] text-[#64736a]">
+            <Users size={14} className="text-[#a68b36]" />
+            {experience.participants}
+          </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-3">
-                    <Link
-                      href={`/experiences/${experience.slug}`}
-                      className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#103d32] transition-colors hover:text-[#a68b36]"
-                    >
-                      {labels.details}
-                      <ArrowRight size={14} />
-                    </Link>
+          {/* AÇÕES */}
+          <div className="mt-5 flex items-center justify-between gap-3">
+            <Link
+              href={`/experiences/${experience.slug}`}
+              className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#103d32] transition-colors hover:text-[#a68b36]"
+            >
+              {labels.details}
+              <ArrowRight size={14} />
+            </Link>
 
-                    <Link
-                      href={`/booking?experience=${experience.slug}`}
-                      className="rounded-full bg-[#103d32] px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all hover:bg-[#d8bd55] hover:text-[#103d32]"
-                    >
-                      {labels.book}
-                    </Link>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+            <Link
+              href={`/booking?experience=${experience.slug}`}
+              className="rounded-full bg-[#103d32] px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-all hover:bg-[#d8bd55] hover:text-[#103d32]"
+            >
+              {labels.book}
+            </Link>
+          </div>
+        </div>
+      </motion.article>
+    ))}
+  </motion.div>
+</AnimatePresence>
+
 
         {filteredExperiences.length === 0 && (
           <p className="py-16 text-center text-sm text-[#68766e]">
@@ -280,38 +293,7 @@ export default function ExperiencesCatalog() {
         )}
       </section>
 
-      {/* CTA FINAL */}
-      <section className="relative overflow-hidden bg-[#103d32] px-6 py-20 text-center">
-        <div className="pointer-events-none absolute -left-20 -top-32 size-80 rounded-full bg-[#d8bd55]/10 blur-[100px]" />
-
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative mx-auto max-w-2xl"
-        >
-          <Sparkles className="mx-auto text-[#d8bd55]" size={25} />
-
-          <h2 className="mt-5 font-serif text-3xl font-bold text-white sm:text-4xl">
-            {labels.note}
-          </h2>
-
-          <p className="mt-4 text-sm leading-7 text-white/65">
-            {isEnglish
-              ? "Let our local team help you plan your visit."
-              : "Deixa a nossa equipa local ajudar-te a planear a tua visita."}
-          </p>
-
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#d8bd55] px-7 py-4 text-xs font-bold uppercase tracking-wider text-[#103d32] transition-all hover:-translate-y-1 hover:bg-white"
-          >
-            {isEnglish ? "Talk to our team" : "Fala com a nossa equipa"}
-            <ArrowRight size={16} />
-          </Link>
-        </motion.div>
-      </section>
+      <FinalCTA/>
     </main>
   );
 }

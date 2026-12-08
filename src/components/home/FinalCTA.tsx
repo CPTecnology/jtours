@@ -15,7 +15,7 @@ export default function FinalCTA() {
   return (
 <section className="relative isolate overflow-hidden px-6 pb-36 pt-24 text-center md:px-10 md:pb-40 md:pt-32">
       <Image
-        src="/images/hero/fund1.jpg"
+        src="https://res.cloudinary.com/lveanbak/image/upload/v1796770423/site-assets/images/hero/fund1.jpg"
         alt=""
         fill
         sizes="100vw"

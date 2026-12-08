@@ -1,21 +1,26 @@
 
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   MapPin,
   Users,
   CalendarDays,
+  X,
 } from "lucide-react";
 
 import type { Experience } from "@/src/data/experiences";
 import { useLanguage } from "@/src/app/context/LanguageContext";
+import FinalCTA from "./home/FinalCTA";
 
 type Props = {
   experience: Experience;
@@ -24,6 +29,44 @@ type Props = {
 export default function ExperienceDetails({ experience }: Props) {
   const { language } = useLanguage();
   const isEnglish = language === "en";
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState<number | null>(
+    null,
+  );
+
+  useEffect(() => {
+    if (activeGalleryIndex === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveGalleryIndex(null);
+      if (event.key === "ArrowRight") {
+        setActiveGalleryIndex((index) =>
+          index === null ? null : (index + 1) % experience.gallery.length,
+        );
+      }
+      if (event.key === "ArrowLeft") {
+        setActiveGalleryIndex((index) =>
+          index === null
+            ? null
+            : (index - 1 + experience.gallery.length) %
+              experience.gallery.length,
+        );
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeGalleryIndex, experience.gallery.length]);
+
+  const activeGalleryImage =
+    activeGalleryIndex === null
+      ? null
+      : experience.gallery[activeGalleryIndex];
 
   const text = isEnglish
     ? {
@@ -80,16 +123,17 @@ export default function ExperienceDetails({ experience }: Props) {
   ];
 
   return (
+    <>
     <main className="overflow-hidden bg-[#fbfaf7]">
       {/* HERO */}
-      <section className="relative flex min-h-[570px] items-end overflow-hidden bg-[#103d32] md:min-h-[690px]">
+      <section className="relative flex min-h-[600px] items-end overflow-hidden bg-[#103d32] md:min-h-[700px]">
         <Image
           src={experience.image}
           alt={experience.title}
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-center"
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-[#071e18] via-[#071e18]/40 to-black/10" />
@@ -103,30 +147,30 @@ export default function ExperienceDetails({ experience }: Props) {
           >
             <Link
               href="/experiences"
-              className="mb-9 inline-flex items-center gap-2 text-xs font-semibold text-white/80 transition-colors hover:text-[#e6c65c]"
+              className="mb-9 inline-flex items-center gap-2 text-lg font-semibold text-white/80 transition-colors hover:text-[#e6c65c]"
             >
-              <ArrowLeft size={15} />
+              <ArrowLeft size={25} />
               {text.back}
             </Link>
 
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e6c65c]">
+            <p className="text-base font-bold uppercase tracking-[0.22em] text-[#e6c65c]">
               {text.eyebrow}
             </p>
 
-            <h1 className="mt-4 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl">
+            <h1 className="mt-4 font-serif text-5xl font-bold leading-tight text-white sm:text-6xl md:text-7xl">
               {experience.title}
             </h1>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 md:text-base">
+            <p className="mt-5 max-w-xl text-base leading-7 text-white/80 md:text-base">
               {experience.subtitle}
             </p>
 
             <Link
               href={`/booking?experience=${experience.slug}`}
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#d8bd55] px-7 py-4 text-xs font-bold uppercase tracking-wider text-[#103d32] transition-all hover:-translate-y-1 hover:bg-white"
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#d8bd55] px-7 py-4 text-lg font-bold uppercase tracking-wider text-[#103d32] transition-all hover:-translate-y-1 hover:bg-white"
             >
               {text.reserve}
-              <ArrowRight size={16} />
+              <ArrowRight size={25} />
             </Link>
           </motion.div>
         </div>
@@ -145,15 +189,15 @@ export default function ExperienceDetails({ experience }: Props) {
 
             return (
               <div key={item.label} className="flex items-start gap-3">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#f4f1e8] text-[#a68b36]">
-                  <Icon size={19} />
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl  text-[#a68b36]">
+                  <Icon size={30} />
                 </span>
 
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#8b948d]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#575a57]">
                     {item.label}
                   </p>
-                  <p className="mt-2 text-sm font-semibold leading-6 text-[#103d32]">
+                  <p className="mt-2 text-base font-semibold leading-6 text-[#103d32]">
                     {item.value}
                   </p>
                 </div>
@@ -162,15 +206,17 @@ export default function ExperienceDetails({ experience }: Props) {
           })}
 
           <div className="flex items-start gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#f4f1e8] text-[#a68b36]">
-              <CalendarDays size={19} />
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl text-[#a68b36]">
+              <CalendarDays size={30} />
             </span>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#8b948d]">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#575a57]">
                 {text.price}
               </p>
-              <p className="mt-2 text-sm font-semibold text-[#103d32]">
-                {experience.price}
+              <p className="mt-2 text-base font-semibold text-[#103d32]">
+                {experience.prices
+                  .map((price) => `${price.people}: €${price.amount}`)
+                  .join(" · ")}
               </p>
             </div>
           </div>
@@ -248,7 +294,7 @@ export default function ExperienceDetails({ experience }: Props) {
       </section>
 
       {/* GALERIA */}
-      <section className="bg-white py-20 md:py-24">
+      <section className="bg-white py-10 md:py-14">
         <div className="mx-auto max-w-[1320px] px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -267,8 +313,15 @@ export default function ExperienceDetails({ experience }: Props) {
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {experience.gallery.map((image, index) => (
-              <motion.div
+              <motion.button
                 key={image}
+                type="button"
+                onClick={() => setActiveGalleryIndex(index)}
+                aria-label={
+                  isEnglish
+                    ? `Enlarge image ${index + 1} from ${experience.title}`
+                    : `Ampliar imagem ${index + 1} de ${experience.title}`
+                }
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -287,53 +340,98 @@ export default function ExperienceDetails({ experience }: Props) {
                   sizes="(max-width: 640px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 hover:scale-105"
                 />
-              </motion.div>
+                <span className="absolute inset-0 bg-black/0 transition-colors hover:bg-black/10" />
+              </motion.button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative overflow-hidden bg-[#103d32] px-6 py-20 text-center md:py-24">
-        <div className="pointer-events-none absolute -right-20 -top-28 size-80 rounded-full bg-[#d8bd55]/10 blur-[100px]" />
-
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative mx-auto max-w-2xl"
-        >
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e6c65c]">
-            J&TOUR · ILHA DO MAIO
-          </p>
-
-          <h2 className="mt-4 font-serif text-3xl font-bold text-white sm:text-4xl md:text-5xl">
-            {text.booking}
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-white/70">
-            {text.bookingText}
-          </p>
-
-          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href={`/booking?experience=${experience.slug}`}
-              className="inline-flex items-center justify-center gap-3 rounded-full bg-[#d8bd55] px-7 py-4 text-xs font-bold uppercase tracking-wider text-[#103d32] transition-all hover:-translate-y-1 hover:bg-white"
+      <AnimatePresence>
+        {activeGalleryImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveGalleryIndex(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={text.gallery}
+          >
+            <button
+              type="button"
+              onClick={() => setActiveGalleryIndex(null)}
+              aria-label={isEnglish ? "Close image" : "Fechar imagem"}
+              className="absolute right-4 top-4 z-10 flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:right-6 sm:top-6"
             >
-              {text.reserve}
-              <ArrowRight size={16} />
-            </Link>
+              <X size={22} />
+            </button>
 
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-[#d8bd55] hover:text-[#d8bd55]"
+            {experience.gallery.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setActiveGalleryIndex((index) =>
+                      index === null
+                        ? null
+                        : (index - 1 + experience.gallery.length) %
+                          experience.gallery.length,
+                    );
+                  }}
+                  aria-label={isEnglish ? "Previous image" : "Imagem anterior"}
+                  className="absolute left-3 z-10 flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:left-6"
+                >
+                  <ChevronLeft size={26} />
+                </button>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setActiveGalleryIndex((index) =>
+                      index === null
+                        ? null
+                        : (index + 1) % experience.gallery.length,
+                    );
+                  }}
+                  aria-label={isEnglish ? "Next image" : "Próxima imagem"}
+                  className="absolute right-3 z-10 flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:right-6"
+                >
+                  <ChevronRight size={26} />
+                </button>
+              </>
+            )}
+
+            <motion.div
+              key={activeGalleryImage}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.2 }}
+              onClick={(event) => event.stopPropagation()}
+              className="relative h-[75vh] w-full max-w-5xl"
             >
-              {text.contact}
-            </Link>
-          </div>
-        </motion.div>
-      </section>
+              <Image
+                src={activeGalleryImage}
+                alt={`${experience.title} - ${(activeGalleryIndex ?? 0) + 1}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 80vw"
+                className="object-contain"
+                priority
+              />
+              <p className="absolute -bottom-8 left-0 right-0 text-center text-sm text-white/80">
+                {(activeGalleryIndex ?? 0) + 1} / {experience.gallery.length}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      
     </main>
+    <FinalCTA/>
+    </>
   );
 }

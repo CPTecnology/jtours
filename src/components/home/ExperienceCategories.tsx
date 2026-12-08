@@ -26,35 +26,35 @@ const categories = [
     label: "Tours",
     icon: Compass,
     image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
+      "https://res.cloudinary.com/lveanbak/image/upload/v1796770415/site-assets/images/gallery/tour.jpg",
   },
   {
     key: "turtles",
     label: "Turtles",
     icon: Turtle,
     image:
-      "https://butterflytours.fr/wp-content/uploads/2023/10/butterflytours-3.jpg",
+      "https://res.cloudinary.com/lveanbak/image/upload/v1796770365/site-assets/images/gallery/gale17.jpg",
   },
   {
     key: "beaches",
     label: "Beaches",
     icon: Waves,
     image:
-      "https://www.auxbulles.com/img/ocean-atlantique-archipel-du-cap-vert-ile-de-sal-plage-santa-maria-01.jpg",
+      "https://res.cloudinary.com/lveanbak/image/upload/v1796770356/site-assets/images/gallery/gale1.jpg",
   },
   {
     key: "adventure",
     label: "Adventure",
     icon: Mountain,
     image:
-      "https://cdn.activityboard.jp/KR00114047/pictures/l000036EF3/P0001AE072.jpg?size=pict640_480&v=1",
+      "https://res.cloudinary.com/lveanbak/image/upload/v1796770331/site-assets/images/gallery/aventura.jpg",
   },
   {
     key: "culture",
     label: "Culture",
     icon: Camera,
     image:
-      "https://images.mindtrip.ai/locations/9368/5c29/1d23/bfe8/7829/6d4c/49a8/a2e3",
+      "https://res.cloudinary.com/lveanbak/image/upload/v1796770363/site-assets/images/gallery/gale16.jpg",
   },
   {
     key: "transfers",

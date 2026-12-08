@@ -28,7 +28,8 @@ export const homeContent = {
           description:
             "Explore paisagens, comunidades e lugares emblemáticos da ilha.",
           category: "Tours pela ilha",
-          image: "/images/experiences/tour-ilha.jpg",
+          image:       "https://res.cloudinary.com/lveanbak/image/upload/v1796770415/site-assets/images/gallery/tour.jpg",
+
           slug: "tour-completo-ilha-maio",
         },
         {
@@ -36,7 +37,8 @@ export const homeContent = {
           description:
             "Conheça as tartarugas marinhas através de uma experiência responsável.",
           category: "Natureza",
-          image: "/images/experiences/tartarugas.jpg",
+          image:       "https://res.cloudinary.com/lveanbak/image/upload/v1796770365/site-assets/images/gallery/gale17.jpg",
+
           slug: "observacao-tartarugas",
         },
         {
@@ -44,7 +46,7 @@ export const homeContent = {
           description:
             "Descubra a beleza das praias e paisagens naturais do Maio.",
           category: "Natureza",
-          image: "/images/experiences/praias-maio.jpg",
+          image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770356/site-assets/images/gallery/gale1.jpg",
           slug: "praias-paisagens",
         },
         {
@@ -52,7 +54,7 @@ export const homeContent = {
           description:
             "Descubra experiências de lazer e aventura junto ao oceano.",
           category: "Aventura",
-          image: "/images/experiences/aventura-mar.jpg",
+          image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770331/site-assets/images/gallery/aventura.jpg",
           slug: "aventura-mar",
         },
         {
@@ -60,7 +62,7 @@ export const homeContent = {
           description:
             "Conheça a identidade, as tradições e a vida local da ilha.",
           category: "Cultura",
-          image: "/images/experiences/cultura.jpg",
+          image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770363/site-assets/images/gallery/gale16.jpg",
           slug: "passeios-culturais",
         },
         {
@@ -68,7 +70,8 @@ export const homeContent = {
           description:
             "Serviços de transporte para explorar a ilha com comodidade.",
           category: "Transfers",
-          image: "/images/experiences/transfer.jpg",
+          image:       "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=85",
+
           slug: "transfers",
         },
       ],
@@ -140,10 +143,10 @@ export const homeContent = {
       description: "Um olhar sobre a beleza e autenticidade da ilha",
       button: "Ver toda a galeria",
       images: [
-        { src: "/images/gallery/gale1.jpg", alt: "Praia da Ilha do Maio" },
-        { src: "/images/gallery/gale2.jpg", alt: "Tartaruga marinha" },
-        { src: "/images/gallery/gale3.jpg", alt: "Barcos de pesca" },
-        { src: "/images/gallery/gale4.jpg", alt: "Paisagem costeira" },
+        { src: "https://res.cloudinary.com/lveanbak/image/upload/v1796770356/site-assets/images/gallery/gale1.jpg", alt: "Praia da Ilha do Maio" },
+        { src: "https://res.cloudinary.com/lveanbak/image/upload/v1796770368/site-assets/images/gallery/gale2.jpg", alt: "Tartaruga marinha" },
+        { src: "https://res.cloudinary.com/lveanbak/image/upload/v1796770370/site-assets/images/gallery/gale3.jpg", alt: "Barcos de pesca" },
+        { src: "https://res.cloudinary.com/lveanbak/image/upload/v1796770371/site-assets/images/gallery/gale4.jpg", alt: "Paisagem costeira" },
         
       ],
     },

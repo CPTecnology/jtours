@@ -11,10 +11,148 @@ import {
   ArrowUpRight,
   Clock3,
   MapPin,
+  Users,
+  Euro,
 } from "lucide-react";
 
 import { useLanguage } from "@/src/app/context/LanguageContext";
 import { homeContent } from "@/src/data/home";
+
+type PriceInfo = {
+  type: "group" | "person";
+  prices?: {
+    group: string;
+    price: number;
+  }[];
+  price?: number;
+};
+
+const officialPrices: Record<string, PriceInfo> = {
+  "areas-protegidas": {
+    type: "group",
+    prices: [
+      { group: "1–2 pessoas", price: 75 },
+      { group: "3–4 pessoas", price: 65 },
+      { group: "5–7 pessoas", price: 55 },
+    ],
+  },
+  "rota-sal": {
+    type: "group",
+    prices: [
+      { group: "1–2 pessoas", price: 50 },
+      { group: "3–4 pessoas", price: 40 },
+      { group: "5–7 pessoas", price: 30 },
+    ],
+  },
+  "sabores-campo": {
+    type: "group",
+    prices: [
+      { group: "1–2 pessoas", price: 70 },
+      { group: "3–4 pessoas", price: 60 },
+      { group: "5–7 pessoas", price: 50 },
+    ],
+  },
+  "monte-penoso": {
+    type: "group",
+    prices: [
+      { group: "1–2 pessoas", price: 100 },
+      { group: "3–4 pessoas", price: 90 },
+      { group: "5–7 pessoas", price: 80 },
+    ],
+  },
+  "rota-queijo": {
+    type: "group",
+    prices: [
+      { group: "1–2 pessoas", price: 90 },
+      { group: "3–4 pessoas", price: 80 },
+      { group: "5–7 pessoas", price: 70 },
+    ],
+  },
+  tartarugas: {
+    type: "group",
+    prices: [
+      { group: "1–2 pessoas", price: 60 },
+      { group: "3–4 pessoas", price: 50 },
+      { group: "5–7 pessoas", price: 40 },
+    ],
+  },
+  passaros: {
+    type: "group",
+    prices: [
+      { group: "1–2 pessoas", price: 60 },
+      { group: "3–4 pessoas", price: 50 },
+      { group: "5–7 pessoas", price: 40 },
+    ],
+  },
+  transfers: {
+    type: "person",
+    price: 2.5,
+  },
+};
+
+function normalizeText(value: string) {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .trim();
+}
+
+function getPriceInfo(item: {
+  slug?: string;
+  category?: string;
+  title?: string;
+}): PriceInfo | null {
+  const text = normalizeText(
+    `${item.slug ?? ""} ${item.category ?? ""} ${item.title ?? ""}`
+  );
+
+  if (text.includes("tartaruga") || text.includes("turtle")) {
+    return officialPrices.tartarugas;
+  }
+
+  if (
+    text.includes("transfer") ||
+    text.includes("transporte") ||
+    text.includes("transport")
+  ) {
+    return officialPrices.transfers;
+  }
+
+  if (text.includes("areas protegidas") || text.includes("protected areas")) {
+    return officialPrices["areas-protegidas"];
+  }
+
+  if (text.includes("rota do sal") || text.includes("salt route")) {
+    return officialPrices["rota-sal"];
+  }
+
+  if (
+    text.includes("sabores do campo") ||
+    text.includes("countryside walk")
+  ) {
+    return officialPrices["sabores-campo"];
+  }
+
+  if (text.includes("penoso")) {
+    return officialPrices["monte-penoso"];
+  }
+
+  if (text.includes("queijo") || text.includes("cheese route")) {
+    return officialPrices["rota-queijo"];
+  }
+
+  if (
+    text.includes("passaros") ||
+    text.includes("birds") ||
+    text.includes("birdwatching")
+  ) {
+    return officialPrices.passaros;
+  }
+
+  return null;
+}
 
 const categoryAliases: Record<string, string[]> = {
   tours: ["tour", "tours", "ilha", "island"],
@@ -32,30 +170,17 @@ const categoryAliases: Record<string, string[]> = {
   transfers: ["transfer", "transfers", "transporte", "transport"],
 };
 
-function normalizeText(value: string) {
-  return value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
-}
-
 function getCategoryKey(item: {
   category?: string;
   title?: string;
   slug?: string;
 }) {
-  const text = `${item.category ?? ""} ${item.title ?? ""} ${item.slug ?? ""}`
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+  const text = normalizeText(
+    `${item.category ?? ""} ${item.title ?? ""} ${item.slug ?? ""}`
+  );
 
   for (const [key, aliases] of Object.entries(categoryAliases)) {
-    if (
-      aliases.some((alias) =>
-        text.includes(normalizeText(alias))
-      )
-    ) {
+    if (aliases.some((alias) => text.includes(normalizeText(alias)))) {
       return key;
     }
   }
@@ -71,6 +196,8 @@ export default function ExperiencesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  const isEnglish = language === "en";
+
   const nextSlide = () => {
     setActiveIndex((current) => (current + 1) % items.length);
   };
@@ -81,75 +208,68 @@ export default function ExperiencesSection() {
     );
   };
 
- 
-useEffect(() => {
-  const handleCategorySelection = (event: Event) => {
-    const customEvent = event as CustomEvent<{ category: string }>;
-    const selectedCategory = customEvent.detail?.category;
+  useEffect(() => {
+    const handleCategorySelection = (event: Event) => {
+      const customEvent = event as CustomEvent<{ category: string }>;
+      const selectedCategory = customEvent.detail?.category;
 
-    if (!selectedCategory) return;
+      if (!selectedCategory) return;
 
-    const aliases = categoryAliases[selectedCategory] ?? [selectedCategory];
+      const aliases = categoryAliases[selectedCategory] ?? [
+        selectedCategory,
+      ];
 
-    const matchingIndex = items.findIndex((item) => {
-      const category = normalizeText(item.category ?? "");
-      const title = normalizeText(item.title ?? "");
-      const description = normalizeText(item.description ?? "");
-      const slug = normalizeText(item.slug ?? "");
+      const matchingIndex = items.findIndex((item) => {
+        const searchableText = normalizeText(
+          `${item.category ?? ""} ${item.title ?? ""} ${
+            item.description ?? ""
+          } ${item.slug ?? ""}`
+        );
 
-      const searchableText = `${category} ${title} ${description} ${slug}`;
+        return aliases.some((alias) =>
+          searchableText.includes(normalizeText(alias))
+        );
+      });
 
-      return aliases.some((alias) =>
-        searchableText.includes(normalizeText(alias))
-      );
-    });
+      if (matchingIndex !== -1) {
+        setActiveIndex(matchingIndex);
+      }
+    };
 
-    if (matchingIndex !== -1) {
-      setActiveIndex(matchingIndex);
-    } else {
-      console.warn(
-        `Não foi encontrada uma experiência para a categoria: ${selectedCategory}`
-      );
-    }
-  };
-
-  window.addEventListener(
-    "experience-category-select",
-    handleCategorySelection
-  );
-
-  return () => {
-    window.removeEventListener(
+    window.addEventListener(
       "experience-category-select",
       handleCategorySelection
     );
-  };
-}, [items]);
 
-// SINCRONIZAR A CATEGORIA COM O CARD ATIVO
-useEffect(() => {
-  const activeItem = items[activeIndex];
+    return () => {
+      window.removeEventListener(
+        "experience-category-select",
+        handleCategorySelection
+      );
+    };
+  }, [items]);
 
-  if (!activeItem) return;
+  useEffect(() => {
+    const activeItem = items[activeIndex];
 
-  const category = getCategoryKey(activeItem);
+    if (!activeItem) return;
 
-  window.dispatchEvent(
-    new CustomEvent("experience-active-category", {
-      detail: { category },
-    })
-  );
-}, [activeIndex, items]);
-// AUTOPLAY — avança automaticamente a cada 2,5 segundos
-useEffect(() => {
-  if (paused || items.length <= 1) return;
+    window.dispatchEvent(
+      new CustomEvent("experience-active-category", {
+        detail: { category: getCategoryKey(activeItem) },
+      })
+    );
+  }, [activeIndex, items]);
 
-  const interval = setInterval(() => {
-    setActiveIndex((current) => (current + 1) % items.length);
-  }, 2000);
+  useEffect(() => {
+    if (paused || items.length <= 1) return;
 
-  return () => clearInterval(interval);
-}, [paused, items.length]);
+    const interval = setInterval(() => {
+      setActiveIndex((current) => (current + 1) % items.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [paused, items.length]);
 
   const getPosition = (index: number) => {
     const total = items.length;
@@ -165,19 +285,15 @@ useEffect(() => {
   if (!items.length) return null;
 
   return (
-    <section className="relative overflow-hidden bg-[#f5f1e7] px-5 md:px-10 pb-10 md:pb-35 ">
-
-      {/* BACKGROUND DETAILS */}
+    <section className="relative overflow-hidden bg-[#f5f1e7] px-4 pb-20 pt-10 sm:px-6 md:px-10 md:pb-32">
+      {/* Background decorativo */}
       <div className="pointer-events-none absolute -right-40 top-20 size-[400px] rounded-full bg-[#d8bd55]/10 blur-[100px]" />
       <div className="pointer-events-none absolute -bottom-40 -left-40 size-[400px] rounded-full bg-[#103d32]/5 blur-[100px]" />
 
       <div className="relative z-10 mx-auto max-w-[1460px]">
-
-        
-
-        {/* 3D EXPERIENCE CAROUSEL */}
+        {/* Carrossel */}
         <div
-          className="relative mx-auto h-[570px] w-full max-w-[1250px] overflow-hidden sm:h-[620px]"
+          className="relative mx-auto h-[620px] w-full max-w-[1250px] overflow-hidden sm:h-[650px] lg:h-[680px]"
           style={{ perspective: "1400px" }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -192,6 +308,7 @@ useEffect(() => {
             const position = getPosition(index);
             const active = position === 0;
             const visible = Math.abs(position) <= 1;
+            const priceInfo = getPriceInfo(item);
 
             return (
               <motion.article
@@ -202,12 +319,11 @@ useEffect(() => {
                   scale: active ? 1 : 0.78,
                   rotateY: position * -24,
                   rotateZ: position * 2,
-                  opacity: visible ? (active ? 1 : 0.62) : 0,
-                  filter: active ? "blur(0px)" : "blur(1px)",
+                  opacity: visible ? (active ? 1 : 0.55) : 0,
                   zIndex: 10 - Math.abs(position),
                 }}
                 transition={{
-                  duration: 1,
+                  duration: 0.85,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 onClick={() => {
@@ -217,82 +333,126 @@ useEffect(() => {
                   transformStyle: "preserve-3d",
                   pointerEvents: visible ? "auto" : "none",
                 }}
-                className="absolute left-1/2 top-1/2 h-[450px] w-[min(78vw,390px)] -translate-x-1/2 -translate-y-1/2 cursor-pointer sm:h-[480px]"
+                className="absolute left-1/2 top-1/2 h-[510px] w-[min(84vw,390px)] -translate-x-1/2 -translate-y-1/2 cursor-pointer sm:h-[540px]"
               >
-                <div
-                  className={`group relative h-full overflow-hidden rounded-[28px] border border-white/30 bg-[#103d32] shadow-2xl transition-shadow duration-500 ${
-                    active ? "shadow-[#103d32]/25" : ""
-                  }`}
-                >
-                  {/* EXPERIENCE IMAGE */}
+                <div className="group relative h-full overflow-hidden rounded-[28px] border border-white/30 bg-[#103d32] shadow-2xl">
                   <Image
                     src={item.image}
                     alt={item.title}
                     draggable={false}
                     fill
-                    sizes="(max-width: 768px) 100vw, 380px"
+                    sizes="(max-width: 768px) 85vw, 390px"
                     className={`absolute inset-0 size-full object-cover transition-transform duration-[1500ms] ${
                       active ? "group-hover:scale-110" : "scale-110"
                     }`}
                   />
 
-                  {/* IMAGE OVERLAY */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#041e19] via-[#103d32]/25 to-black/10" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#041e19] via-[#103d32]/30 to-black/10" />
 
-                  {/* TOP INFORMATION */}
+                  {/* Categoria e número */}
                   <div className="absolute left-5 right-5 top-5 flex items-center justify-between">
-                    <span className="rounded-full border border-white/30 bg-black/25 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-md">
+                    <span className="max-w-[75%] rounded-full border border-white/30 bg-black/25 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md sm:text-[10px]">
                       {item.category}
                     </span>
 
-                    <span className="font-serif text-3xl font-bold text-white/80">
+                    <span className="font-serif text-2xl font-bold text-white/80 sm:text-3xl">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
-                  {/* CARD CONTENT */}
-                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-
-                    <div className="mb-5 flex items-center gap-2 text-[#e5c45c]">
-                      <MapPin size={15} />
-                      <span className="text-[10px] font-bold uppercase tracking-[0.2em]">
+                  {/* Conteúdo */}
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                    <div className="mb-4 flex items-center gap-2 text-[#e5c45c]">
+                      <MapPin size={14} />
+                      <span className="text-[10px] font-bold uppercase tracking-[0.18em]">
                         Maio Island
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
+                    <h3 className="font-serif text-2xl font-bold leading-tight text-white sm:text-3xl">
                       {item.title}
                     </h3>
 
-                    <p className="mt-3 line-clamp-3 text-sm leading-6 text-white/75">
+                    <p className="mt-3 line-clamp-3 text-xs leading-6 text-white/75 sm:text-sm">
                       {item.description}
                     </p>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-white/20 pt-5">
-                      <div>
-                        <span className="flex items-center gap-2 text-xs text-white/70">
+                    <div className="mt-5 border-t border-white/20 pt-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-white/75">
+                        <span className="flex items-center gap-2 text-[10px] sm:text-xs">
                           <Clock3 size={14} />
                           {content.duration}
                         </span>
 
-                        <p className="mt-2 text-sm font-bold text-[#e5c45c]">
-                          {content.price}
-                        </p>
+                        <span className="flex items-center gap-2 text-[10px] sm:text-xs">
+                          <Users size={14} />
+                          {isEnglish ? "Small groups" : "Grupos reduzidos"}
+                        </span>
                       </div>
 
-                      <Link
-                        href={`/experiences/${item.slug}`}
-                        onClick={(event) => event.stopPropagation()}
-                        tabIndex={active ? 0 : -1}
-                        className="flex size-11 items-center justify-center rounded-full bg-[#d8bd55] text-[#173d32] transition-all duration-300 hover:rotate-45 hover:bg-white"
-                        aria-label={`View ${item.title}`}
-                      >
-                        <ArrowUpRight size={21} />
-                      </Link>
+                      {/* Preços oficiais */}
+                      <div className="mt-4 rounded-2xl border border-white/15 bg-black/20 p-3 backdrop-blur-md">
+                        {priceInfo?.type === "group" && priceInfo.prices ? (
+                          <>
+                            <div className="mb-2 flex items-center gap-2 text-[#e5c45c]">
+                              <Euro size={14} />
+                              <span className="text-[9px] font-bold uppercase tracking-[0.15em]">
+                                {isEnglish
+                                  ? "Official price per person"
+                                  : "Preço oficial por pessoa"}
+                              </span>
+                            </div>
+
+                            <div className="grid grid-cols-3 gap-1">
+                              {priceInfo.prices.map((tier) => (
+                                <div
+                                  key={tier.group}
+                                  className="rounded-xl bg-white/10 px-1 py-2 text-center"
+                                >
+                                  <p className="text-[9px] text-white/65">
+                                    {tier.group}
+                                  </p>
+                                  <p className="mt-1 text-sm font-bold text-[#e5c45c] sm:text-base">
+                                    €{tier.price}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          </>
+                        ) : priceInfo?.type === "person" ? (
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-white/75">
+                              {isEnglish
+                                ? "Price per person"
+                                : "Preço por pessoa"}
+                            </span>
+                            <span className="text-lg font-bold text-[#e5c45c]">
+                              €{priceInfo.price?.toFixed(2)}
+                            </span>
+                          </div>
+                        ) : (
+                          <p className="text-center text-xs font-semibold text-[#e5c45c]">
+                            {isEnglish
+                              ? "Contact us for the official price"
+                              : "Consulte-nos para conhecer o preço"}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="mt-4 flex justify-end">
+                        <Link
+                          href={`/experiences/${item.slug}`}
+                          onClick={(event) => event.stopPropagation()}
+                          tabIndex={active ? 0 : -1}
+                          className="flex size-11 items-center justify-center rounded-full bg-[#d8bd55] text-[#173d32] transition-all duration-300 hover:rotate-45 hover:bg-white"
+                          aria-label={`Ver ${item.title}`}
+                        >
+                          <ArrowUpRight size={21} />
+                        </Link>
+                      </div>
                     </div>
                   </div>
 
-                  {/* GOLD FRAME */}
                   {active && (
                     <div className="pointer-events-none absolute inset-0 rounded-[28px] border border-[#e5c45c]/40" />
                   )}
@@ -302,37 +462,35 @@ useEffect(() => {
           })}
         </div>
 
-        {/* CAROUSEL CONTROLS */}
-        <div className="relative z-20 mt-1 flex flex-col items-center justify-center gap-7 sm:flex-row">
-
+        {/* Controlos */}
+        <div className="relative z-20 mt-3 flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-7">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={prevSlide}
-              aria-label="Previous experience"
-              className="flex size-6 items-center justify-center rounded-full border border-[#173d32]/20 transition-all bg-[#173d32] text-white"
+              aria-label="Experiência anterior"
+              className="flex size-10 items-center justify-center rounded-full bg-[#173d32] text-white transition-all hover:bg-[#b69a43]"
             >
-              <ArrowLeft size={15} />
+              <ArrowLeft size={17} />
             </button>
 
             <button
               type="button"
               onClick={nextSlide}
-              aria-label="Next experience"
-              className="flex size-6 items-center justify-center rounded-full border border-[#173d32]/20 transition-all bg-[#173d32] text-white"
+              aria-label="Próxima experiência"
+              className="flex size-10 items-center justify-center rounded-full bg-[#173d32] text-white transition-all hover:bg-[#b69a43]"
             >
-              <ArrowRight size={15} />
+              <ArrowRight size={17} />
             </button>
           </div>
 
-          {/* PAGINATION */}
           <div className="flex items-center gap-2">
             {items.map((item, index) => (
               <button
                 key={item.slug}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                aria-label={`Go to experience ${index + 1}`}
+                aria-label={`Ir para experiência ${index + 1}`}
                 aria-current={activeIndex === index ? "true" : undefined}
                 className={`h-1.5 rounded-full transition-all duration-500 ${
                   activeIndex === index
@@ -343,42 +501,36 @@ useEffect(() => {
             ))}
           </div>
 
-          {/* COUNTER */}
           <div className="flex items-center gap-2 font-serif text-[#173d32]">
             <span className="text-2xl font-bold">
               {String(activeIndex + 1).padStart(2, "0")}
             </span>
-
-            <span className="text-[#173d32]">/</span>
-
-            <span className="text-sm text-[#173d32]">
+            <span>/</span>
+            <span className="text-sm">
               {String(items.length).padStart(2, "0")}
             </span>
           </div>
         </div>
 
-        {/* BOTTOM CTA */}
+        {/* CTA */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mt-16 flex flex-col items-center justify-center gap-4 border-t border-[#173d32]/10 pt-8 text-center sm:flex-row sm:gap-8"
+          className="mt-14 flex flex-col items-center justify-center gap-4 border-t border-[#173d32]/10 pt-8 text-center sm:flex-row sm:gap-8"
         >
           <p className="font-serif text-lg italic text-[#52645c]">
-            {language === "pt"
-              ? "A tua próxima aventura começa aqui."
-              : "Your next adventure starts here."}
+            {isEnglish
+              ? "Your next adventure starts here."
+              : "A tua próxima aventura começa aqui."}
           </p>
 
           <Link
             href="/booking"
             className="group flex items-center gap-3 rounded-full bg-[#173d32] px-7 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white transition-all hover:bg-[#b69a43] hover:text-[#173d32]"
           >
-            {language === "pt"
-              ? "Reservar experiência"
-              : "Book an experience"}
-
+            {isEnglish ? "Book an experience" : "Reservar experiência"}
             <ArrowUpRight
               size={16}
               className="transition-transform group-hover:rotate-45"
