@@ -130,6 +130,19 @@ export default function Navbar() {
   // Navegar para reservas
   const handleBooking = () => {
     setMobileOpen(false);
+
+    if (pathname === "/residencial") {
+      const message = isEnglish
+        ? "Hello, I would like to ask about room availability and rates at Residencial Porto Inglês."
+        : "Olá, gostaria de saber a disponibilidade e os preços dos quartos no Residencial Porto Inglês.";
+      window.open(
+        `https://wa.me/2389577157?text=${encodeURIComponent(message)}`,
+        "_blank",
+        "noopener,noreferrer",
+      );
+      return;
+    }
+
     router.push("/booking");
   };
 

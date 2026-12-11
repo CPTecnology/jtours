@@ -7,6 +7,7 @@ import GallerySection from "../components/home/GallerySection";
 import StorySection from "../components/home/StorySection";
 import TrustSection from "../components/home/TrustSection";
 import TurtleSection from "../components/home/TurtleSection";
+import AccommodationPartner from "../components/AccommodationPartner";
 
 export default function HomePage() {
   return (
@@ -19,6 +20,7 @@ export default function HomePage() {
 
       <StorySection />
         <TurtleSection />
+<AccommodationPartner />
         <DestinationsSection />
         <TrustSection />
         <GallerySection />

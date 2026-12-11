@@ -16,6 +16,7 @@ import { useLanguage } from "../app/context/LanguageContext";
 const footerLinks = [
   { label: "experiences", href: "/experiences" },
   { label: "explore", href: "/destinations" },
+  { label: "residence", href: "/residencial" },
   { label: "about", href: "/about" },
   { label: "contact", href: "/contact" },
 ] as const;
