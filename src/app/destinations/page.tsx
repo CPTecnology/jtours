@@ -53,7 +53,7 @@ const destinations: Destination[] = [
     latitude: 15.138889,
     longitude: -23.211111,
     coordinates: `15°08'20"N · 23°12'40"W`,
-    image: "/images/destinations/porto-ingles.jpg",
+    image: "/images/destinations/maio3.jpg",
     icon: MapPin,
     experiences: {
       pt: ["Tour Completo pela Ilha do Maio", "Transfers Privados · Aeroporto & Porto"],
@@ -211,7 +211,7 @@ const translations = {
     eyebrow: "GUIA DA ILHA",
     title: "Explore a Ilha do Maio",
     subtitle:
-      "Djarmai — como os locais chamam carinhosamente ao Maio — é uma ilha de praias intermináveis, salinas históricas e aldeias acolhedoras. Navegue pelo mapa e planeie o seu roteiro.",
+      "Djarmai como os locais chamam carinhosamente ao Maio  é uma ilha de praias intermináveis, salinas históricas e aldeias acolhedoras. Navegue pelo mapa e planeie o seu roteiro.",
     explore: "Explorar destinos",
     discover: "Descubra Djarmai",
     facts: "Conheça a ilha",
@@ -286,10 +286,8 @@ export default function IslandGuidePage() {
   const t = translations[language];
   const destination = destinations[selected];
 
-  const googleMapsLink = `https://www.google.com/maps/search/?api=1&query=${destination.latitude},${destination.longitude}`;
 
-  const mapUrl = `https://maps.google.com/maps?q=${destination.latitude},${destination.longitude}&z=13&output=embed`;
-
+const mapUrl = `https://maps.google.com/maps?q=${destination.latitude},${destination.longitude}&t=k&z=15&output=embed`;
   function previous() {
     setSelected((current) =>
       current === 0 ? destinations.length - 1 : current - 1
@@ -338,9 +336,9 @@ export default function IslandGuidePage() {
       </div>
 
       {/* HERO */}
-      <section className="relative isolate flex min-h-[590px] items-center overflow-hidden bg-[#103d32] sm:min-h-[680px] lg:min-h-[760px]">
+      <section className="relative isolate flex min-h-[500px] items-center overflow-hidden bg-[#103d32] sm:min-h-[600px] lg:min-h-[700px]">
         <Image
-          src="/images/hero/explora-maio.jpg"
+          src="/images/destinations/mai2.png"
           alt="Paisagem da Ilha do Maio"
           fill
           priority
@@ -403,7 +401,7 @@ export default function IslandGuidePage() {
           </motion.div>
 
           <div className="absolute bottom-6 left-5 flex items-center gap-3 text-[9px] font-bold uppercase tracking-[0.18em] text-white/65 sm:bottom-9 sm:left-8 sm:text-[10px] lg:left-14">
-            <span className="h-px w-8 bg-[#d8bd55]" />
+            <span className="h-px w-7 bg-[#d8bd55]" />
             15°13&apos;N · 23°10&apos;W
           </div>
         </div>
@@ -440,15 +438,15 @@ export default function IslandGuidePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.06 }}
-                  className="rounded-2xl border border-[#103d32]/10 bg-white p-4 sm:p-6"
+                  className="rounded-2xl border border-[#103d32]/15 bg-white p-4 sm:p-6"
                 >
-                  <div className="flex size-10 items-center justify-center rounded-xl bg-[#103d32]/5 text-[#b58b35] sm:size-12">
-                    <Icon size={20} />
+                  <div className="flex size-10 items-center justify-center rounded-xl  text-[#b58b35] sm:size-12">
+                    <Icon size={30} />
                   </div>
                   <h3 className="mt-4 font-serif text-sm font-semibold leading-snug sm:mt-5 sm:text-lg">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-[10px] leading-5 text-[#89948d] sm:text-xs sm:leading-6">
+                  <p className="mt-2 text-[10px] leading-5 text-[#474e4a] sm:text-xs sm:leading-6">
                     {item.text}
                   </p>
                 </motion.article>
@@ -485,13 +483,13 @@ export default function IslandGuidePage() {
                   type="button"
                   onClick={() => selectDestination(index)}
                   aria-pressed={selected === index}
-                  className={`flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-[10px] font-bold transition ${
+                  className={`flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-[12px] font-bold transition ${
                     selected === index
                       ? "border-[#d8bd55] bg-[#d8bd55] text-[#103d32]"
                       : "border-white/15 bg-white/[0.04] text-white/70 hover:border-white/40 hover:text-white"
                   }`}
                 >
-                  <span className="opacity-60">
+                  <span className="opacity-70">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {item.name}
@@ -512,16 +510,7 @@ export default function IslandGuidePage() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
 
-              <a
-                href={googleMapsLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute bottom-3 left-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#103d32]/95 px-4 py-2.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-lg backdrop-blur-md transition hover:bg-[#d8bd55] hover:text-[#103d32] sm:bottom-5 sm:left-5 sm:text-[10px]"
-              >
-                <Navigation size={13} />
-                {t.mapOpen}
-                <ArrowUpRight size={13} />
-              </a>
+              
             </div>
           </div>
 
@@ -644,7 +633,6 @@ export default function IslandGuidePage() {
                 />
               ))}
             </div>
-            <span>MAIO · CV</span>
           </div>
         </div>
       </section>
@@ -747,34 +735,7 @@ export default function IslandGuidePage() {
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="relative overflow-hidden bg-[#d8bd55] px-5 py-14 sm:px-8 sm:py-20 lg:px-14 lg:py-24">
-        <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full border border-[#103d32]/10 sm:size-96" />
-        <div className="pointer-events-none absolute -right-10 -top-10 size-56 rounded-full border border-[#103d32]/10 sm:size-72" />
-
-        <div className="relative mx-auto flex max-w-[1300px] flex-col gap-7 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.2em] text-[#103d32]/65 sm:text-[10px]">
-              <Sparkles size={14} />
-              J&Tour · Ilha do Maio
-            </span>
-            <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
-              {t.ctaTitle}
-            </h2>
-            <p className="mt-3 max-w-xl text-xs leading-6 text-[#103d32]/70 sm:text-sm sm:leading-7">
-              {t.ctaText}
-            </p>
-          </div>
-
-          <Link
-            href="/booking"
-            className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#103d32] px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-white transition hover:bg-white hover:text-[#103d32] sm:px-7"
-          >
-            {t.ctaButton}
-            <ArrowRight size={16} />
-          </Link>
-        </div>
-      </section>
+     
 
       <FinalCTA />
     </main>
