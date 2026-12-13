@@ -2,37 +2,39 @@
 /**
  * CLOUDINARY MEDIA MIGRATOR
  *
- * Upload automático de imagens e vídeos da pasta public/
- * para o Cloudinary.
- *
- * Também substitui referências locais pelos URLs do Cloudinary
- * nos ficheiros do projeto.
+ * Migra automaticamente imagens e vídeos da pasta public/
+ * para o Cloudinary e substitui as referências locais
+ * pelos URLs correspondentes no projeto.
  *
  * EXECUTAR:
  * node scripts/migrate-images-to-cloudinary.mjs
  *
- * SIMULAR SEM ALTERAR FICHEIROS:
+ * SIMULAR:
  * node scripts/migrate-images-to-cloudinary.mjs --dry-run
  *
  * FORÇAR NOVOS UPLOADS:
  * node scripts/migrate-images-to-cloudinary.mjs --force
  *
- * IMPORTANTE:
- * - Os ficheiros originais não são apagados.
- * - Os ficheiros alterados recebem backups .bak.
- * - As credenciais ficam no .env.local.
+ * NOTAS:
+ * - Percorre todas as subpastas de public/.
+ * - Preserva a estrutura dos diretórios no Cloudinary.
+ * - Não apaga os ficheiros originais.
+ * - Não cria backups .bak.
+ * - Guarda os URLs num ficheiro JSON.
  */
 
+import { v2 as cloudinary } from "cloudinary";
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-
-import { v2 as cloudinary } from "cloudinary";
 import dotenv from "dotenv";
 
 // ============================================
-// CONFIGURAÇÃO GERAL
+// CONFIGURAÇÕES
 // ============================================
+
+dotenv.config({ path: ".env.local" });
+dotenv.config();
 
 const ROOT = process.cwd();
 
@@ -43,8 +45,11 @@ const MAP_FILE = path.join(
   "cloudinary-migration-map.json"
 );
 
-const DRY_RUN = process.argv.includes("--dry-run");
+// Nome da pasta principal no Cloudinary
+const CLOUDINARY_FOLDER =
+  process.env.CLOUDINARY_FOLDER || "site-assets";
 
+const DRY_RUN = process.argv.includes("--dry-run");
 const FORCE = process.argv.includes("--force");
 
 // ============================================
@@ -83,6 +88,8 @@ const SOURCE_EXTENSIONS = new Set([
   ".jsx",
   ".ts",
   ".tsx",
+  ".mjs",
+  ".cjs",
   ".css",
   ".scss",
   ".sass",
@@ -96,11 +103,12 @@ const SKIP_DIRS = new Set([
   "node_modules",
   ".next",
   ".git",
+  ".vercel",
+  ".turbo",
   "dist",
   "build",
   "coverage",
-  ".turbo",
-  ".vercel",
+  ".output",
 ]);
 
 // ============================================
@@ -115,13 +123,12 @@ function warn(message) {
   console.warn(`[AVISO] ${message}`);
 }
 
-function fail(message) {
-  console.error(`\nERRO: ${message}\n`);
-  process.exit(1);
+function error(message) {
+  console.error(`[ERRO] ${message}`);
 }
 
 // ============================================
-// CONFIGURAÇÃO CLOUDINARY
+// VALIDAR CREDENCIAIS
 // ============================================
 
 function validateConfig() {
@@ -136,8 +143,8 @@ function validateConfig() {
   );
 
   if (missing.length > 0) {
-    fail(
-      `Variáveis em falta no .env.local: ${missing.join(", ")}`
+    throw new Error(
+      `Credenciais em falta: ${missing.join(", ")}`
     );
   }
 
@@ -148,11 +155,11 @@ function validateConfig() {
     secure: true,
   });
 
-  log("Configuração Cloudinary validada.");
+  log("Credenciais Cloudinary validadas.");
 }
 
 // ============================================
-// PERCORRER DIRETÓRIOS
+// PERCORRER DIRETÓRIOS RECURSIVAMENTE
 // ============================================
 
 async function walk(dir, predicate, results = []) {
@@ -208,12 +215,11 @@ function getRelativeMediaPath(filePath) {
 }
 
 function getPublicId(relativePath) {
-  const withoutExtension = relativePath.replace(
-    /\.[^.]+$/,
-    ""
-  );
+  return relativePath.replace(/\.[^.]+$/, "");
+}
 
-  return `site-assets/${withoutExtension}`;
+function getCloudinaryPublicId(relativePath) {
+  return `${CLOUDINARY_FOLDER}/${getPublicId(relativePath)}`;
 }
 
 // ============================================
@@ -225,11 +231,7 @@ async function uploadMedia(filePath) {
 
   const resourceType = getMediaType(filePath);
 
-  const publicId = getPublicId(relativePath);
-
-  if (!resourceType) {
-    throw new Error("Tipo de ficheiro não suportado.");
-  }
+  const publicId = getCloudinaryPublicId(relativePath);
 
   log(
     `Upload ${resourceType === "video" ? "VÍDEO" : "IMAGEM"}: ${relativePath}`
@@ -249,13 +251,10 @@ async function uploadMedia(filePath) {
     {
       public_id: publicId,
       resource_type: resourceType,
-
       overwrite: true,
       invalidate: true,
-
       use_filename: false,
       unique_filename: false,
-
       tags: ["website-migration"],
     }
   );
@@ -274,9 +273,25 @@ async function readMap() {
       "utf8"
     );
 
-    return JSON.parse(content);
-  } catch {
-    return {};
+    const map = JSON.parse(content);
+
+    if (
+      !map ||
+      typeof map !== "object" ||
+      Array.isArray(map)
+    ) {
+      throw new Error("Formato inválido do mapa.");
+    }
+
+    return map;
+  } catch (err) {
+    if (err.code === "ENOENT") {
+      return {};
+    }
+
+    throw new Error(
+      `Não foi possível ler o mapa: ${err.message}`
+    );
   }
 }
 
@@ -292,6 +307,8 @@ async function saveMap(map) {
     JSON.stringify(map, null, 2),
     "utf8"
   );
+
+  log("Mapa de migração atualizado.");
 }
 
 // ============================================
@@ -304,24 +321,28 @@ function buildReplacementPairs(map) {
   for (const [localPath, info] of Object.entries(map)) {
     if (!info?.url) continue;
 
-    const variants = [
-      `/${localPath}`,
-      `public/${localPath}`,
-      localPath,
-    ];
+    const normalizedPath = localPath.replace(/\\/g, "/");
+
+    const variants = new Set([
+      `/${normalizedPath}`,
+      `public/${normalizedPath}`,
+      normalizedPath,
+      `/${encodeURI(normalizedPath)}`,
+    ]);
 
     for (const variant of variants) {
       pairs.push([variant, info.url]);
     }
   }
 
+  // Substituir primeiro os caminhos mais longos
   return pairs.sort(
     (a, b) => b[0].length - a[0].length
   );
 }
 
 // ============================================
-// SUBSTITUIR REFERÊNCIAS NOS FICHEIROS
+// SUBSTITUIR REFERÊNCIAS NO PROJETO
 // ============================================
 
 async function replaceReferences(map) {
@@ -344,11 +365,12 @@ async function replaceReferences(map) {
       .split(path.sep)
       .join("/");
 
-    // Ignorar scripts, mapas e backups
+    // Não alterar ficheiros públicos nem ficheiros internos
     if (
-      relativeFile.startsWith("scripts/") ||
-      relativeFile === ".env.local" ||
       relativeFile === "cloudinary-migration-map.json" ||
+      relativeFile.startsWith("scripts/") ||
+      relativeFile.startsWith("public/") ||
+      relativeFile === ".env.local" ||
       relativeFile.endsWith(".bak")
     ) {
       continue;
@@ -357,10 +379,7 @@ async function replaceReferences(map) {
     let original;
 
     try {
-      original = await fs.readFile(
-        filePath,
-        "utf8"
-      );
+      original = await fs.readFile(filePath, "utf8");
     } catch {
       continue;
     }
@@ -384,10 +403,7 @@ async function replaceReferences(map) {
       if (matches?.length) {
         count += matches.length;
 
-        updated = updated.replace(
-          regex,
-          cloudUrl
-        );
+        updated = updated.replace(regex, cloudUrl);
       }
     }
 
@@ -400,18 +416,6 @@ async function replaceReferences(map) {
       );
 
       if (!DRY_RUN) {
-        const backupPath = `${filePath}.bak`;
-
-        // Criar backup apenas se ainda não existir
-        try {
-          await fs.access(backupPath);
-        } catch {
-          await fs.copyFile(
-            filePath,
-            backupPath
-          );
-        }
-
         await fs.writeFile(
           filePath,
           updated,
@@ -432,30 +436,28 @@ async function replaceReferences(map) {
 // ============================================
 
 async function main() {
+  console.log("\n");
+  console.log("========================================");
+  console.log("      CLOUDINARY MEDIA MIGRATOR");
+  console.log("========================================\n");
+
   log(`Projeto: ${ROOT}`);
+  log(`Pasta Cloudinary: ${CLOUDINARY_FOLDER}`);
 
   if (DRY_RUN) {
     warn("MODO SIMULAÇÃO ATIVADO.");
   }
 
   if (FORCE) {
-    warn("MODO FORCE ATIVADO: novos uploads serão realizados.");
+    warn("MODO FORCE ATIVADO.");
   }
 
   // Verificar pasta public
-  try {
-    await fs.access(PUBLIC_DIR);
-  } catch {
-    fail("Pasta public/ não encontrada.");
-  }
-
-  // Carregar variáveis de ambiente
-  dotenv.config({
-    path: path.join(ROOT, ".env.local"),
+  await fs.access(PUBLIC_DIR).catch(() => {
+    throw new Error("Pasta public/ não encontrada.");
   });
 
-  dotenv.config();
-
+  // Validar credenciais
   validateConfig();
 
   // Encontrar imagens e vídeos
@@ -465,7 +467,8 @@ async function main() {
   );
 
   if (mediaFiles.length === 0) {
-    fail("Nenhuma imagem ou vídeo encontrado em public/.");
+    log("Nenhuma imagem ou vídeo encontrado.");
+    return;
   }
 
   const imageCount = mediaFiles.filter(
@@ -476,11 +479,11 @@ async function main() {
     (file) => getMediaType(file) === "video"
   ).length;
 
-  log("------------------------------------");
+  console.log("\n----------------------------------------");
   log(`Total de ficheiros: ${mediaFiles.length}`);
   log(`Imagens: ${imageCount}`);
   log(`Vídeos: ${videoCount}`);
-  log("------------------------------------");
+  console.log("----------------------------------------\n");
 
   const map = await readMap();
 
@@ -488,15 +491,12 @@ async function main() {
   let skipped = 0;
   let failed = 0;
 
-  // ==========================================
-  // PROCESSAR FICHEIROS
-  // ==========================================
-
+  // Processar cada ficheiro
   for (const filePath of mediaFiles) {
     const relativePath = getRelativeMediaPath(filePath);
 
     try {
-      // Evitar uploads desnecessários
+      // Evitar uploads repetidos
       if (
         map[relativePath]?.url &&
         !FORCE
@@ -517,44 +517,42 @@ async function main() {
 
       uploaded++;
 
-    } catch (error) {
+      log(`Concluído: ${relativePath}`);
+    } catch (err) {
       failed++;
 
-      console.error(
-        `Falha no ficheiro ${relativePath}:`,
-        error?.message || error
+      error(
+        `Falha ao enviar ${relativePath}: ${err.message}`
       );
     }
   }
 
-  // Guardar mapa
+  // Guardar URLs
   await saveMap(map);
 
-  // ==========================================
-  // SUBSTITUIR REFERÊNCIAS
-  // ==========================================
-
+  // Substituir referências locais
   const {
     changedFiles,
     totalReplacements,
   } = await replaceReferences(map);
 
-  // ==========================================
-  // RELATÓRIO FINAL
-  // ==========================================
-
+  // Relatório final
   console.log("\n");
   console.log("========================================");
-  console.log("       RESULTADO DA MIGRAÇÃO");
+  console.log("         RESULTADO DA MIGRAÇÃO");
   console.log("========================================");
 
   console.log(`Ficheiros encontrados: ${mediaFiles.length}`);
-  console.log(`Imagens encontradas: ${imageCount}`);
-  console.log(`Vídeos encontrados: ${videoCount}`);
+  console.log(`Imagens: ${imageCount}`);
+  console.log(`Vídeos: ${videoCount}`);
+
+  console.log("----------------------------------------");
 
   console.log(`Uploads realizados: ${uploaded}`);
   console.log(`Ficheiros já migrados: ${skipped}`);
   console.log(`Uploads falhados: ${failed}`);
+
+  console.log("----------------------------------------");
 
   console.log(`Ficheiros alterados: ${changedFiles}`);
   console.log(`Referências substituídas: ${totalReplacements}`);
@@ -566,22 +564,15 @@ async function main() {
     console.log("Nenhum upload ou ficheiro foi alterado.");
   } else {
     console.log("MIGRAÇÃO CONCLUÍDA.");
-
-    console.log(`Mapa de migração: ${MAP_FILE}`);
-
-    console.log(
-      "Backups: ficheiros com extensão .bak"
-    );
-
-    console.log(
-      "Os ficheiros originais foram preservados."
-    );
+    console.log(`Mapa: ${MAP_FILE}`);
+    console.log("Ficheiros originais preservados.");
+    console.log("Nenhum backup .bak foi criado.");
   }
 
   console.log("========================================\n");
 
   if (failed > 0) {
-    process.exitCode = 2;
+    process.exitCode = 1;
   }
 }
 
@@ -589,11 +580,7 @@ async function main() {
 // INICIAR
 // ============================================
 
-main().catch((error) => {
-  console.error(
-    "\nErro inesperado:",
-    error
-  );
-
-  process.exit(1);
+main().catch((err) => {
+  console.error("\nErro inesperado:", err.message);
+  process.exitCode = 1;
 });

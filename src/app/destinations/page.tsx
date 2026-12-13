@@ -53,7 +53,7 @@ const destinations: Destination[] = [
     latitude: 15.138889,
     longitude: -23.211111,
     coordinates: `15°08'20"N · 23°12'40"W`,
-    image: "/images/destinations/maio3.jpg",
+    image: "https://res.cloudinary.com/lveanbak/image/upload/v1797205019/jtours/images/destinations/maio3.jpg",
     icon: MapPin,
     experiences: {
       pt: ["Tour Completo pela Ilha do Maio", "Transfers Privados · Aeroporto & Porto"],
@@ -71,7 +71,7 @@ const destinations: Destination[] = [
     latitude: 15.155,
     longitude: -23.218889,
     coordinates: `15°09'18"N · 23°13'08"W`,
-    image: "/images/destinations/salinas.jpg",
+    image: "https://res.cloudinary.com/lveanbak/image/upload/v1797205024/jtours/images/destinations/salinas.jpg",
     icon: Waves,
     experiences: {
       pt: ["Tour Completo pela Ilha do Maio"],
@@ -89,7 +89,7 @@ const destinations: Destination[] = [
     latitude: 15.194444,
     longitude: -23.222778,
     coordinates: `15°11'40"N · 23°13'22"W`,
-    image: "/images/destinations/praia-morro.jpg",
+    image: "https://res.cloudinary.com/lveanbak/image/upload/v1797205023/jtours/images/destinations/praia-morro.jpg",
     icon: Waves,
     experiences: {
       pt: ["Aventura no Mar", "Tour Completo pela Ilha do Maio"],
@@ -107,7 +107,7 @@ const destinations: Destination[] = [
     latitude: 15.236667,
     longitude: -23.218056,
     coordinates: `15°14'12"N · 23°13'05"W`,
-    image: "/images/destinations/calheta.jpg",
+    image: "https://res.cloudinary.com/lveanbak/image/upload/v1797205007/jtours/images/destinations/calheta.jpg",
     icon: Navigation,
     experiences: {
       pt: ["Tour Completo pela Ilha do Maio"],
@@ -125,7 +125,7 @@ const destinations: Destination[] = [
     latitude: 15.279167,
     longitude: -23.202778,
     coordinates: `15°16'45"N · 23°12'10"W`,
-    image: "/images/destinations/morrinho.jpg",
+    image: "https://res.cloudinary.com/lveanbak/image/upload/v1797205022/jtours/images/destinations/morrinho.jpg",
     icon: Mountain,
     experiences: {
       pt: ["Expedição Dunas de Morrinho", "Tour Completo pela Ilha do Maio"],
@@ -143,7 +143,7 @@ const destinations: Destination[] = [
     latitude: 15.251389,
     longitude: -23.1375,
     coordinates: `15°15'05"N · 23°08'15"W`,
-    image: "/images/destinations/pedro-vaz.jpg",
+    image: "https://res.cloudinary.com/lveanbak/image/upload/v1797205022/jtours/images/destinations/pedro-vaz.jpg",
     icon: Waves,
     experiences: {
       pt: ["Tour Completo pela Ilha do Maio"],
@@ -161,7 +161,7 @@ const destinations: Destination[] = [
     latitude: 15.222778,
     longitude: -23.1625,
     coordinates: `15°13'22"N · 23°09'45"W`,
-    image: "/images/destinations/monte-penoso.jpg",
+    image: "https://res.cloudinary.com/lveanbak/image/upload/v1797205021/jtours/images/destinations/monte-penoso.jpg",
     icon: Mountain,
     experiences: {
       pt: ["Tour Completo pela Ilha do Maio"],
@@ -179,7 +179,7 @@ const destinations: Destination[] = [
     latitude: 15.205,
     longitude: -23.131944,
     coordinates: `15°12'18"N · 23°07'55"W`,
-    image: "/images/destinations/alcatraz.jpg",
+    image: "https://res.cloudinary.com/lveanbak/image/upload/v1797205007/jtours/images/destinations/alcatraz.jpg",
     icon: Bird,
     experiences: {
       pt: ["Tour Completo pela Ilha do Maio"],
@@ -197,7 +197,7 @@ const destinations: Destination[] = [
     latitude: 15.154167,
     longitude: -23.161111,
     coordinates: `15°09'15"N · 23°09'40"W`,
-    image: "/images/destinations/figueira-da-horta.jpg",
+    image: "https://res.cloudinary.com/lveanbak/image/upload/v1797205009/jtours/images/destinations/figueira-da-horta.jpg",
     icon: MapPin,
     experiences: {
       pt: ["Tour Completo pela Ilha do Maio"],
@@ -338,7 +338,7 @@ const mapUrl = `https://maps.google.com/maps?q=${destination.latitude},${destina
       {/* HERO */}
       <section className="relative isolate flex min-h-[500px] items-center overflow-hidden bg-[#103d32] sm:min-h-[600px] lg:min-h-[700px]">
         <Image
-          src="/images/destinations/mai2.png"
+          src="https://res.cloudinary.com/lveanbak/image/upload/v1797205018/jtours/images/destinations/mai2.png"
           alt="Paisagem da Ilha do Maio"
           fill
           priority

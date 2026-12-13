@@ -124,7 +124,7 @@ export default function AccommodationPartner({
       >
         {/* Imagem de fundo */}
         <Image
-          src="/images/hero/fundd.jpg"
+          src="https://res.cloudinary.com/lveanbak/image/upload/v1797205027/jtours/images/hero/fundd.jpg"
           alt="Residencial Porto Inglês na Ilha do Maio"
           fill
           priority={false}
@@ -198,7 +198,7 @@ export default function AccommodationPartner({
               <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                 <div className="relative size-14 shrink-0 overflow-hidden rounded-xl sm:size-16 md:size-20">
                   <Image
-                    src="/images/hero/resi.jpeg"
+                    src="https://res.cloudinary.com/lveanbak/image/upload/v1797205028/jtours/images/hero/resi.jpg"
                     alt="Logótipo Residencial Porto Inglês"
                     fill
                     sizes="80px"
