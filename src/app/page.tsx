@@ -19,11 +19,11 @@ export default function HomePage() {
       </section>
 
       <StorySection />
-        <TurtleSection />
-<AccommodationPartner />
-        <DestinationsSection />
-        <TrustSection />
-        <GallerySection />
+      <TurtleSection />
+      <AccommodationPartner />
+
+      <TrustSection />
+      <GallerySection />
       <FinalCTA />
     </>
   );

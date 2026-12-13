@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "../app/context/LanguageContext";
+import { FaWhatsapp } from "react-icons/fa";
 
 const footerLinks = [
   { label: "experiences", href: "/experiences" },
@@ -205,7 +206,8 @@ export default function Footer() {
                     className="group flex items-center gap-3 text-sm text-[#103d32]/80 transition-colors hover:text-[#a78339]"
                   >
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-xl  text-[#5c5023] ">
-                      <MessageCircle size={20} />
+                                            <FaWhatsapp size={25}  />
+                      
                     </span>
                     <span className="font-medium">+238 926 11 28</span>
                   </a>
