@@ -25,12 +25,9 @@ type PhotoItem = {
   featured?: boolean;
 };
 
-type CloudinaryImage = {
+type GalleryImage = {
   public_id: string;
   secure_url: string;
-  width: number;
-  height: number;
-  format: string;
 };
 
 
@@ -60,7 +57,7 @@ useEffect(() => {
         throw new Error("Erro ao carregar imagens");
       }
 
-      const data: CloudinaryImage[] = await response.json();
+      const data: GalleryImage[] = await response.json();
 
       if (cancelled) return;
 
@@ -254,7 +251,7 @@ const activePhoto =
 
                   <div className="absolute flex size-12 items-center justify-center rounded-full bg-white  shadow-xs sm:size-16">
                     <Image
-                      src="https://res.cloudinary.com/lveanbak/image/upload/v1796770428/site-assets/images/logo/logoo.png"
+                      src="/images/logo/logoo.png"
                       alt="J&Tour"
                       width={60}
                       height={32}
@@ -266,7 +263,7 @@ const activePhoto =
                 {/* Fotografia principal em formato de ARCO */}
                 <div className="group relative h-[430px] overflow-hidden rounded-b-[32px] rounded-t-[220px] bg-[#0d332a] shadow-2xl shadow-[#103d32]/20 sm:h-[530px]">
                   <Image
-                    src="https://res.cloudinary.com/lveanbak/image/upload/v1796770355/site-assets/images/gallery/fund22.png"
+                    src="/images/gallery/fund22.png"
                     alt="Descubra a Ilha do Maio"
                     fill
                     priority
@@ -300,7 +297,7 @@ const activePhoto =
                 >
                   <div className="relative h-[120px] w-full overflow-hidden rounded-xl sm:h-[155px]">
                     <Image
-                      src="https://res.cloudinary.com/lveanbak/image/upload/v1796770403/site-assets/images/gallery/sabor2.jpg"
+                      src="/images/gallery/sabor2.jpg"
                       alt="Cultura da Ilha do Maio"
                       fill
                       sizes="165px"

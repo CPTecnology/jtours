@@ -172,7 +172,7 @@ export default function Navbar() {
           >
             
               <Image
-                src="https://res.cloudinary.com/lveanbak/image/upload/v1796770428/site-assets/images/logo/logoo.png"
+                src="/images/logo/logoo.png"
                 alt="J&Tour"
                 width={140}
                 height={48}

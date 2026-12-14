@@ -173,7 +173,7 @@ export default function AboutPage() {
             >
               <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl">
                 <Image
-                  src="https://res.cloudinary.com/lveanbak/image/upload/v1796770428/site-assets/images/logo/logoo.png"
+                  src="/images/logo/logoo.png"
                   alt="Logótipo J&Tour"
                   width={56}
                   height={56}
