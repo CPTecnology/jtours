@@ -1,16 +1,60 @@
-import migrationMap from "../../../../cloudinary-migration-map.json";
+const galleryFiles = [
+  "aventura.jpg",
+  "fund1.jpg",
+  "fund21.jpg",
+  "fund22.png",
+  "gale1.jpg",
+  "gale11.jpg",
+  "gale12.jpg",
+  "gale13.jpg",
+  "gale14.jpg",
+  "gale15.jpg",
+  "gale16.jpeg",
+  "gale17.jpeg",
+  "gale18.jpg",
+  "gale19.jpg",
+  "gale2.jpg",
+  "gale20.jpg",
+  "gale21.jpg",
+  "gale3.jpg",
+  "gale4.jpg",
+  "gale5.jpg",
+  "gale6.jpg",
+  "gale7.jpg",
+  "gale8.jpg",
+  "gale9.jpg",
+  "monte1.jpg",
+  "monte2.jpg",
+  "monte3.jpg",
+  "monte4.jpg",
+  "pasa1.jpg",
+  "pasa2.jpg",
+  "pasa3.jpg",
+  "pasa4.jpg",
+  "rota1.jpg",
+  "rota2.jpg",
+  "rota3.jpg",
+  "rota4.jpg",
+  "sabir4.jpg",
+  "sabor.jpg",
+  "sabor1.jpg",
+  "sabor2.jpg",
+  "sabor3.jpg",
+  "sabor5.jpg",
+  "sal.jpg",
+  "sal1.jpg",
+  "sal2.jpg",
+  "sal4.jpg",
+  "tart.jpg",
+  "tart2.jpg",
+  "tart3.jpg",
+  "tour.jpg",
+];
 
-const galleryImages = Object.entries(migrationMap)
-  .filter(
-    ([path, image]) =>
-      path.startsWith("images/gallery/") &&
-      image.resourceType === "image" &&
-      image.uploaded
-  )
-  .map(([, image]) => ({
-    public_id: image.publicId,
-    secure_url: image.url,
-  }));
+const galleryImages = galleryFiles.map((filename) => ({
+  public_id: filename,
+  secure_url: `/images/gallery/${filename}`,
+}));
 
 export async function GET() {
   return Response.json(galleryImages, {
