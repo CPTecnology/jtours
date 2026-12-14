@@ -54,7 +54,7 @@ useEffect(() => {
       const response = await fetch("/api/gallery");
 
       if (!response.ok) {
-        throw new Error("Erro ao carregar imagens");
+        throw new Error("Erro ao carregar image");
       }
 
       const data: GalleryImage[] = await response.json();
