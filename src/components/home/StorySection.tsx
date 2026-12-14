@@ -23,7 +23,7 @@ export default function StorySection() {
     <section className="relative flex min-h-[480px] items-center justify-center overflow-hidden bg-[#0b2a22] px-6 py-24 text-center md:min-h-[560px] md:px-10 md:py-32">
       {/* IMAGEM DE FUNDO COM ZOOM SUAVE */}
       <motion.img
-        src="https://res.cloudinary.com/lveanbak/image/upload/v1796770424/site-assets/images/hero/maio.jpg"
+        src="/images/hero/maio.jpg"
         alt={content.title}
         initial={{ scale: 1.08 }}
         whileInView={{ scale: 1 }}

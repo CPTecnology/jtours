@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { motion } from "motion/react";
 import {
@@ -188,8 +189,22 @@ function getCategoryKey(item: {
   return null;
 }
 
+const experienceSlugMap: Record<string, string> = {
+  "tour-completo-ilha-maio": "areas-protegidas",
+  "observacao-tartarugas": "tartarugas",
+  "praias-paisagens": "areas-protegidas",
+  "aventura-mar": "monte-penoso",
+  "passeios-culturais": "rota-do-sal",
+  transfers: "transfers",
+};
+
+function getExperienceSlug(slug: string) {
+  return experienceSlugMap[slug] ?? slug;
+}
+
 export default function ExperiencesSection() {
   const { language } = useLanguage();
+  const router = useRouter();
   const content = homeContent[language].experiences;
   const items = content.items;
 
@@ -327,8 +342,31 @@ export default function ExperiencesSection() {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 onClick={() => {
-                  if (!active) setActiveIndex(index);
+                  if (active) {
+                    router.push(
+                      `/experiences/${getExperienceSlug(item.slug)}`
+                    );
+                  } else {
+                    setActiveIndex(index);
+                  }
                 }}
+                onKeyDown={(event) => {
+                  if (!active || (event.key !== "Enter" && event.key !== " ")) {
+                    return;
+                  }
+
+                  event.preventDefault();
+                  router.push(
+                    `/experiences/${getExperienceSlug(item.slug)}`
+                  );
+                }}
+                role={active ? "link" : "button"}
+                tabIndex={active ? 0 : -1}
+                aria-label={
+                  active
+                    ? `Abrir experiência ${item.title}`
+                    : `Selecionar experiência ${item.title}`
+                }
                 style={{
                   transformStyle: "preserve-3d",
                   pointerEvents: visible ? "auto" : "none",
@@ -441,7 +479,7 @@ export default function ExperiencesSection() {
 
                       <div className="mt-4 flex justify-end">
                         <Link
-                          href={`/experiences/${item.slug}`}
+                          href={`/experiences/${getExperienceSlug(item.slug)}`}
                           onClick={(event) => event.stopPropagation()}
                           tabIndex={active ? 0 : -1}
                           className="flex size-11 items-center justify-center rounded-full bg-[#d8bd55] text-[#173d32] transition-all duration-300 hover:rotate-45 hover:bg-white"

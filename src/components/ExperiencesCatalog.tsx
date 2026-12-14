@@ -79,7 +79,7 @@ export default function ExperiencesCatalog() {
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-t from-[#f5f1e7]/70 to-transparent" />
 
         <Image
-          src="https://res.cloudinary.com/lveanbak/image/upload/v1796770355/site-assets/images/gallery/fund22.png"
+          src="/images/gallery/fund22.png"
           alt="Paisagem natural da Ilha do Maio"
           fill
           priority

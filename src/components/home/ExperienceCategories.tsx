@@ -26,42 +26,42 @@ const categories = [
     label: "Tours",
     icon: Compass,
     image:
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770415/site-assets/images/gallery/tour.jpg",
+      "/images/gallery/tour.jpg",
   },
   {
     key: "turtles",
     label: "Turtles",
     icon: Turtle,
     image:
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770365/site-assets/images/gallery/gale17.jpg",
+      "/images/gallery/gale17.jpeg",
   },
   {
     key: "beaches",
     label: "Beaches",
     icon: Waves,
     image:
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770356/site-assets/images/gallery/gale1.jpg",
+      "/images/gallery/gale1.jpg",
   },
   {
     key: "adventure",
     label: "Adventure",
     icon: Mountain,
     image:
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770331/site-assets/images/gallery/aventura.jpg",
+      "/images/gallery/aventura.jpg",
   },
   {
     key: "culture",
     label: "Culture",
     icon: Camera,
     image:
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770363/site-assets/images/gallery/gale16.jpg",
+      "/images/gallery/gale16.jpeg",
   },
   {
     key: "transfers",
     label: "Transfers",
     icon: CarFront,
     image:
-      "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=85",
+      "/images/gallery/tour.jpg",
   },
 ];
 

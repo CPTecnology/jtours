@@ -17,8 +17,8 @@ import {
 import { useLanguage } from "@/src/app/context/LanguageContext";
 import FinalCTA from "@/src/components/home/FinalCTA";
 const IMAGES = {
-  story: "https://res.cloudinary.com/lveanbak/image/upload/v1796770425/site-assets/images/hero/sobre.jpg",
-  turtles: "/images/experiences/tartarugas.jpg",
+  story: "/images/hero/sobre.jpg",
+  turtles: "/images/gallery/gale17.jpeg",
 };
 
 export default function AboutPage() {

@@ -60,7 +60,7 @@ export default function TurtleSection() {
     poster="video/maio2.mp4"
     className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
   >
-    <source src="https://res.cloudinary.com/lveanbak/video/upload/v1796770577/site-assets/videos/maio2.mp4" type="video/mp4" />
+    <source src="/videos/maio2.mp4" type="video/mp4" />
     O seu navegador não suporta vídeos.
   </video>
 

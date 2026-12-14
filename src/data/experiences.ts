@@ -29,7 +29,7 @@ export const experiences: Experience[] = [
     location: "Diferentes localidades da Ilha do Maio",
     duration: "Dia inteiro",
     participants: "Até 7 participantes",
-    image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770363/site-assets/images/gallery/gale16.jpg",
+    image: "/images/gallery/gale16.jpeg",
     highlights: [
       "Contacto com a fauna local",
       "Conhecimento da cultura Maense",
@@ -37,10 +37,10 @@ export const experiences: Experience[] = [
       "Almoço, lanche e banho na praia",
     ],
     gallery: [
-      "/images/gallery/gale18.jpeg",
-      "/images/gallery/gale19.jpeg",
-      "/images/gallery/gale20.jpeg",
-      "/images/gallery/gale21.jpeg",
+      "/images/gallery/gale18.jpg",
+      "/images/gallery/gale19.jpg",
+      "/images/gallery/gale20.jpg",
+      "/images/gallery/gale21.jpg",
     ],
     prices: [
       { people: "1–2 pessoas", amount: 75 },
@@ -58,7 +58,7 @@ export const experiences: Experience[] = [
     location: "Porto Inglês",
     duration: "Conforme programa",
     participants: "Até 7 participantes",
-    image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770409/site-assets/images/gallery/sal2.jpg",
+    image: "/images/gallery/sal2.jpg",
 
     highlights: [
       "Visita às salinas",
@@ -67,10 +67,10 @@ export const experiences: Experience[] = [
       "Contacto com as tradições da ilha",
     ],
     gallery: [
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770409/site-assets/images/gallery/sal2.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770408/site-assets/images/gallery/sal1.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770406/site-assets/images/gallery/sal.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770410/site-assets/images/gallery/sal4.jpg",
+      "/images/gallery/sal2.jpg",
+      "/images/gallery/sal1.jpg",
+      "/images/gallery/sal.jpg",
+      "/images/gallery/sal4.jpg",
 
     ],
     prices: [
@@ -89,7 +89,7 @@ export const experiences: Experience[] = [
     location: "Campos e zonas rurais da Ilha do Maio",
     duration: "Conforme percurso",
     participants: "Até 7 participantes",
-    image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770403/site-assets/images/gallery/sabor2.jpg",
+    image: "/images/gallery/sabor2.jpg",
     highlights: [
       "Caminhada em paisagens naturais",
       "Contacto com a vida rural",
@@ -97,11 +97,11 @@ export const experiences: Experience[] = [
       "Lanche tradicional Maense",
     ],
     gallery: [
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770400/site-assets/images/gallery/sabor.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770404/site-assets/images/gallery/sabor3.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770399/site-assets/images/gallery/sabir4.jpg",
-       "https://res.cloudinary.com/lveanbak/image/upload/v1796770403/site-assets/images/gallery/sabor2.jpg",
-       "https://res.cloudinary.com/lveanbak/image/upload/v1796770405/site-assets/images/gallery/sabor5.jpg",
+      "/images/gallery/sabor.jpg",
+      "/images/gallery/sabor3.jpg",
+      "/images/gallery/sabir4.jpg",
+      "/images/gallery/sabor2.jpg",
+      "/images/gallery/sabor5.jpg",
     ],
     prices: [
       { people: "1–2 pessoas", amount: 70 },
@@ -119,7 +119,7 @@ export const experiences: Experience[] = [
     location: "Monte Penoso",
     duration: "Conforme percurso",
     participants: "Até 7 participantes",
-    image:       "https://res.cloudinary.com/lveanbak/image/upload/v1796770377/site-assets/images/gallery/monte1.jpg",
+    image: "/images/gallery/monte1.jpg",
 
     highlights: [
       "Caminhada até ao topo do Monte Penoso",
@@ -128,10 +128,10 @@ export const experiences: Experience[] = [
       "Almoço tradicional e banho na praia",
     ],
     gallery: [
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770378/site-assets/images/gallery/monte2.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770379/site-assets/images/gallery/monte3.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770381/site-assets/images/gallery/monte4.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770377/site-assets/images/gallery/monte1.jpg",
+      "/images/gallery/monte2.jpg",
+      "/images/gallery/monte3.jpg",
+      "/images/gallery/monte4.jpg",
+      "/images/gallery/monte1.jpg",
     ],
     prices: [
       { people: "1–2 pessoas", amount: 100 },
@@ -149,7 +149,7 @@ export const experiences: Experience[] = [
     location: "Comunidades rurais da Ilha do Maio",
     duration: "Conforme programa",
     participants: "Até 7 participantes",
-    image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770397/site-assets/images/gallery/rota4.jpg",
+    image: "/images/gallery/rota4.jpg",
     highlights: [
       "Conhecimento da produção artesanal",
       "Contacto com produtores locais",
@@ -157,10 +157,10 @@ export const experiences: Experience[] = [
       "Degustação de almoço tradicional",
     ],
     gallery: [
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770397/site-assets/images/gallery/rota4.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770396/site-assets/images/gallery/rota3.jpg",
-     "https://res.cloudinary.com/lveanbak/image/upload/v1796770394/site-assets/images/gallery/rota2.jpg",
-     "https://res.cloudinary.com/lveanbak/image/upload/v1796770393/site-assets/images/gallery/rota1.jpg",
+      "/images/gallery/rota4.jpg",
+      "/images/gallery/rota3.jpg",
+      "/images/gallery/rota2.jpg",
+      "/images/gallery/rota1.jpg",
     ],
     prices: [
       { people: "1–2 pessoas", amount: 90 },
@@ -178,7 +178,7 @@ export const experiences: Experience[] = [
     location: "Praias protegidas da Ilha do Maio",
     duration: "Período noturno",
     participants: "Até 7 participantes",
-    image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770365/site-assets/images/gallery/gale17.jpg",
+    image: "/images/gallery/gale17.jpeg",
     highlights: [
       "Observação responsável de tartarugas",
       "Acompanhamento por guia local",
@@ -186,9 +186,9 @@ export const experiences: Experience[] = [
       "Respeito pelas regras de proteção",
     ],
     gallery: [
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770412/site-assets/images/gallery/tart.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770413/site-assets/images/gallery/tart2.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770414/site-assets/images/gallery/tart3.jpg",
+      "/images/gallery/tart.jpg",
+      "/images/gallery/tart2.jpg",
+      "/images/gallery/tart3.jpg",
     ],
     prices: [
       { people: "1–2 pessoas", amount: 60 },
@@ -206,7 +206,7 @@ export const experiences: Experience[] = [
     location: "Salinas e zonas naturais da Ilha do Maio",
     duration: "Conforme percurso",
     participants: "Até 7 participantes",
-    image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770390/site-assets/images/gallery/pasa3.jpg",
+    image: "/images/gallery/pasa3.jpg",
     highlights: [
       "Observação de aves migratórias",
       "Descoberta de espécies endémicas",
@@ -214,9 +214,9 @@ export const experiences: Experience[] = [
       "Acompanhamento por guia local",
     ],
     gallery: [
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770382/site-assets/images/gallery/pasa1.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770388/site-assets/images/gallery/pasa2.jpg",
-      "https://res.cloudinary.com/lveanbak/image/upload/v1796770392/site-assets/images/gallery/pasa4.jpg",
+      "/images/gallery/pasa1.jpg",
+      "/images/gallery/pasa2.jpg",
+      "/images/gallery/pasa4.jpg",
     ],
     prices: [
       { people: "1–2 pessoas", amount: 60 },
@@ -234,7 +234,7 @@ export const experiences: Experience[] = [
     location: "Cais e Aeroporto do Maio",
     duration: "Conforme destino",
     participants: "Sob consulta",
-    image:       "https://res.cloudinary.com/lveanbak/image/upload/v1796770415/site-assets/images/gallery/tour.jpg",
+    image: "/images/gallery/tour.jpg",
 
     highlights: [
       "Transporte entre cais e aeroporto",
@@ -242,9 +242,9 @@ export const experiences: Experience[] = [
       "Deslocação confortável",
     ],
     gallery: [
-      "/images/gallery/barcos.jpg",
-      "/images/gallery/porto-ingles.jpg",
-      "/images/gallery/praia-maio.jpg",
+      "/images/gallery/tour.jpg",
+      "/images/destinations/maio1.jpg",
+      "/images/destinations/praia-morro.jpg",
     ],
     prices: [{ people: "Por pessoa", amount: 2.5 }],
   },

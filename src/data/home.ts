@@ -28,7 +28,7 @@ export const homeContent = {
           description:
             "Explore paisagens, comunidades e lugares emblemáticos da ilha.",
           category: "Tours pela ilha",
-          image:       "https://res.cloudinary.com/lveanbak/image/upload/v1796770415/site-assets/images/gallery/tour.jpg",
+          image: "/images/gallery/tour.jpg",
 
           slug: "tour-completo-ilha-maio",
         },
@@ -37,7 +37,7 @@ export const homeContent = {
           description:
             "Conheça as tartarugas marinhas através de uma experiência responsável.",
           category: "Natureza",
-          image:       "https://res.cloudinary.com/lveanbak/image/upload/v1796770365/site-assets/images/gallery/gale17.jpg",
+          image: "/images/gallery/gale17.jpeg",
 
           slug: "observacao-tartarugas",
         },
@@ -46,7 +46,7 @@ export const homeContent = {
           description:
             "Descubra a beleza das praias e paisagens naturais do Maio.",
           category: "Natureza",
-          image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770356/site-assets/images/gallery/gale1.jpg",
+          image: "/images/gallery/gale1.jpg",
           slug: "praias-paisagens",
         },
         {
@@ -54,7 +54,7 @@ export const homeContent = {
           description:
             "Descubra experiências de lazer e aventura junto ao oceano.",
           category: "Aventura",
-          image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770331/site-assets/images/gallery/aventura.jpg",
+          image: "/images/gallery/aventura.jpg",
           slug: "aventura-mar",
         },
         {
@@ -62,7 +62,7 @@ export const homeContent = {
           description:
             "Conheça a identidade, as tradições e a vida local da ilha.",
           category: "Cultura",
-          image: "https://res.cloudinary.com/lveanbak/image/upload/v1796770363/site-assets/images/gallery/gale16.jpg",
+          image: "/images/gallery/gale16.jpeg",
           slug: "passeios-culturais",
         },
         {
@@ -70,7 +70,7 @@ export const homeContent = {
           description:
             "Serviços de transporte para explorar a ilha com comodidade.",
           category: "Transfers",
-          image:       "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=85",
+          image: "/images/gallery/tour.jpg",
 
           slug: "transfers",
         },
@@ -99,17 +99,17 @@ export const homeContent = {
       locations: [
         {
           name: "Porto Inglês",
-          image: "/images/destinations/porto-ingles.jpg",
+          image: "/images/destinations/maio1.jpg",
           description: "Conheça a principal localidade da ilha.",
         },
         {
           name: "Praias do Maio",
-          image: "/images/destinations/praias.jpg",
+          image: "/images/destinations/praia-morro.jpg",
           description: "Descubra paisagens costeiras e praias naturais.",
         },
         {
           name: "Paisagens naturais",
-          image: "/images/destinations/paisagens.jpg",
+          image: "/images/destinations/morrinho.jpg",
           description: "Explore a diversidade natural da ilha.",
         },
       ],
@@ -143,10 +143,10 @@ export const homeContent = {
       description: "Um olhar sobre a beleza e autenticidade da ilha",
       button: "Ver toda a galeria",
       images: [
-        { src: "https://res.cloudinary.com/lveanbak/image/upload/v1796770356/site-assets/images/gallery/gale1.jpg", alt: "Praia da Ilha do Maio" },
-        { src: "https://res.cloudinary.com/lveanbak/image/upload/v1796770368/site-assets/images/gallery/gale2.jpg", alt: "Tartaruga marinha" },
-        { src: "https://res.cloudinary.com/lveanbak/image/upload/v1796770370/site-assets/images/gallery/gale3.jpg", alt: "Barcos de pesca" },
-        { src: "https://res.cloudinary.com/lveanbak/image/upload/v1796770371/site-assets/images/gallery/gale4.jpg", alt: "Paisagem costeira" },
+        { src: "/images/gallery/gale1.jpg", alt: "Praia da Ilha do Maio" },
+        { src: "/images/gallery/gale2.jpg", alt: "Tartaruga marinha" },
+        { src: "/images/gallery/gale3.jpg", alt: "Barcos de pesca" },
+        { src: "/images/gallery/gale4.jpg", alt: "Paisagem costeira" },
         
       ],
     },
@@ -187,21 +187,21 @@ export const homeContent = {
           title: "Complete Maio Island Tour",
           description: "Explore landscapes, communities and iconic places.",
           category: "Island tours",
-          image: "/images/experiences/tour-ilha.jpg",
+          image: "/images/gallery/tour.jpg",
           slug: "tour-completo-ilha-maio",
         },
         {
           title: "Responsible Turtle Watching",
           description: "Discover sea turtles through a responsible experience.",
           category: "Nature",
-          image: "/images/experiences/tartarugas.jpg",
+          image: "/images/gallery/gale17.jpeg",
           slug: "observacao-tartarugas",
         },
         {
           title: "Beaches and Natural Landscapes",
           description: "Discover the beauty of Maio's beaches and landscapes.",
           category: "Nature",
-          image: "/images/experiences/praias-maio.jpg",
+          image: "/images/gallery/gale1.jpg",
           slug: "praias-paisagens",
         },
         {
@@ -209,7 +209,7 @@ export const homeContent = {
           description:
             "Discover leisure and adventure experiences by the ocean.",
           category: "Adventure",
-          image: "/images/experiences/aventura-mar.jpg",
+          image: "/images/gallery/aventura.jpg",
           slug: "aventura-mar",
         },
         {
@@ -217,7 +217,7 @@ export const homeContent = {
           description:
             "Discover the island's identity, traditions and local life.",
           category: "Culture",
-          image: "/images/experiences/cultura.jpg",
+          image: "/images/gallery/gale16.jpeg",
           slug: "passeios-culturais",
         },
         {
@@ -225,7 +225,7 @@ export const homeContent = {
           description:
             "Transportation services to explore the island comfortably.",
           category: "Transfers",
-          image: "/images/experiences/transfer.jpg",
+          image: "/images/gallery/tour.jpg",
           slug: "transfers",
         },
       ],
@@ -253,17 +253,17 @@ export const homeContent = {
       locations: [
         {
           name: "Porto Inglês",
-          image: "/images/destinations/porto-ingles.jpg",
+          image: "/images/destinations/maio1.jpg",
           description: "Discover the island's main settlement.",
         },
         {
           name: "Maio Beaches",
-          image: "/images/destinations/praias.jpg",
+          image: "/images/destinations/praia-morro.jpg",
           description: "Discover coastal landscapes and natural beaches",
         },
         {
           name: "Natural Landscapes",
-          image: "/images/destinations/paisagens.jpg",
+          image: "/images/destinations/morrinho.jpg",
           description: "Explore the island's natural diversity",
         },
       ],
@@ -296,11 +296,11 @@ export const homeContent = {
       description: "A glimpse into the beauty and authenticity of the island",
       button: "View full gallery",
       images: [
-        { src: "/images/gallery/gallery-1.jpg", alt: "Maio Island beach" },
-        { src: "/images/gallery/gallery-2.jpg", alt: "Sea turtle" },
-        { src: "/images/gallery/gallery-3.jpg", alt: "Fishing boats" },
-        { src: "/images/gallery/gallery-4.jpg", alt: "Coastal landscape" },
-        { src: "/images/gallery/gallery-5.jpg", alt: "Ocean in Maio" },
+        { src: "/images/gallery/gale1.jpg", alt: "Maio Island beach" },
+        { src: "/images/gallery/gale17.jpeg", alt: "Sea turtle" },
+        { src: "/images/gallery/tart.jpg", alt: "Sea turtle conservation" },
+        { src: "/images/gallery/gale4.jpg", alt: "Coastal landscape" },
+        { src: "/images/gallery/gale5.jpg", alt: "Ocean in Maio" },
       ],
     },
     cta: {
