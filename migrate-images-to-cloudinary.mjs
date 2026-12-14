@@ -1,32 +1,7 @@
 
-/**
- * CLOUDINARY MEDIA MIGRATOR
- *
- * Migra automaticamente imagens e vídeos da pasta public/
- * para o Cloudinary e substitui as referências locais
- * pelos URLs correspondentes no projeto.
- *
- * EXECUTAR:
- * node scripts/migrate-images-to-cloudinary.mjs
- *
- * SIMULAR:
- * node scripts/migrate-images-to-cloudinary.mjs --dry-run
- *
- * FORÇAR NOVOS UPLOADS:
- * node scripts/migrate-images-to-cloudinary.mjs --force
- *
- * NOTAS:
- * - Percorre todas as subpastas de public/.
- * - Preserva a estrutura dos diretórios no Cloudinary.
- * - Não apaga os ficheiros originais.
- * - Não cria backups .bak.
- * - Guarda os URLs num ficheiro JSON.
- */
-
 import { v2 as cloudinary } from "cloudinary";
 import fs from "node:fs/promises";
 import path from "node:path";
-import process from "node:process";
 import dotenv from "dotenv";
 
 // ============================================
@@ -37,7 +12,6 @@ dotenv.config({ path: ".env.local" });
 dotenv.config();
 
 const ROOT = process.cwd();
-
 const PUBLIC_DIR = path.join(ROOT, "public");
 
 const MAP_FILE = path.join(
@@ -45,57 +19,31 @@ const MAP_FILE = path.join(
   "cloudinary-migration-map.json"
 );
 
-// Nome da pasta principal no Cloudinary
 const CLOUDINARY_FOLDER =
-  process.env.CLOUDINARY_FOLDER || "site-assets";
+  process.env.CLOUDINARY_FOLDER || "jtours";
 
 const DRY_RUN = process.argv.includes("--dry-run");
-const FORCE = process.argv.includes("--force");
 
 // ============================================
 // EXTENSÕES SUPORTADAS
 // ============================================
 
 const IMAGE_EXTENSIONS = new Set([
-  ".jpg",
-  ".jpeg",
-  ".png",
-  ".webp",
-  ".avif",
-  ".gif",
-  ".svg",
-  ".tif",
-  ".tiff",
-  ".bmp",
-  ".ico",
+  ".jpg", ".jpeg", ".png", ".webp",
+  ".avif", ".gif", ".svg", ".tif",
+  ".tiff", ".bmp", ".ico",
 ]);
 
 const VIDEO_EXTENSIONS = new Set([
-  ".mp4",
-  ".webm",
-  ".mov",
-  ".avi",
-  ".mkv",
-  ".mpeg",
-  ".mpg",
-  ".m4v",
-  ".3gp",
-  ".ogv",
+  ".mp4", ".webm", ".mov", ".avi",
+  ".mkv", ".mpeg", ".mpg", ".m4v",
+  ".3gp", ".ogv",
 ]);
 
 const SOURCE_EXTENSIONS = new Set([
-  ".js",
-  ".jsx",
-  ".ts",
-  ".tsx",
-  ".mjs",
-  ".cjs",
-  ".css",
-  ".scss",
-  ".sass",
-  ".json",
-  ".md",
-  ".mdx",
+  ".js", ".jsx", ".ts", ".tsx",
+  ".mjs", ".cjs", ".css", ".scss",
+  ".sass", ".json", ".md", ".mdx",
   ".html",
 ]);
 
@@ -112,26 +60,10 @@ const SKIP_DIRS = new Set([
 ]);
 
 // ============================================
-// LOGS
+// CLOUDINARY
 // ============================================
 
-function log(message) {
-  console.log(`[Cloudinary] ${message}`);
-}
-
-function warn(message) {
-  console.warn(`[AVISO] ${message}`);
-}
-
-function error(message) {
-  console.error(`[ERRO] ${message}`);
-}
-
-// ============================================
-// VALIDAR CREDENCIAIS
-// ============================================
-
-function validateConfig() {
+function configureCloudinary() {
   const required = [
     "CLOUDINARY_CLOUD_NAME",
     "CLOUDINARY_API_KEY",
@@ -142,7 +74,7 @@ function validateConfig() {
     (key) => !process.env[key]
   );
 
-  if (missing.length > 0) {
+  if (missing.length) {
     throw new Error(
       `Credenciais em falta: ${missing.join(", ")}`
     );
@@ -155,20 +87,20 @@ function validateConfig() {
     secure: true,
   });
 
-  log("Credenciais Cloudinary validadas.");
+  console.log("✓ Cloudinary configurado.");
 }
 
 // ============================================
-// PERCORRER DIRETÓRIOS RECURSIVAMENTE
+// PERCORRER PASTAS
 // ============================================
 
-async function walk(dir, predicate, results = []) {
-  const entries = await fs.readdir(dir, {
+async function walk(directory, predicate, results = []) {
+  const entries = await fs.readdir(directory, {
     withFileTypes: true,
   });
 
   for (const entry of entries) {
-    const fullPath = path.join(dir, entry.name);
+    const fullPath = path.join(directory, entry.name);
 
     if (entry.isDirectory()) {
       if (!SKIP_DIRS.has(entry.name)) {
@@ -186,28 +118,23 @@ async function walk(dir, predicate, results = []) {
 }
 
 // ============================================
-// IDENTIFICAR TIPO DE FICHEIRO
+// IDENTIFICAR TIPO
 // ============================================
 
-function getMediaType(filePath) {
+function getResourceType(filePath) {
   const extension = path.extname(filePath).toLowerCase();
 
-  if (IMAGE_EXTENSIONS.has(extension)) {
-    return "image";
-  }
-
-  if (VIDEO_EXTENSIONS.has(extension)) {
-    return "video";
-  }
+  if (IMAGE_EXTENSIONS.has(extension)) return "image";
+  if (VIDEO_EXTENSIONS.has(extension)) return "video";
 
   return null;
 }
 
 // ============================================
-// CAMINHOS E PUBLIC IDs
+// CAMINHOS
 // ============================================
 
-function getRelativeMediaPath(filePath) {
+function getRelativePath(filePath) {
   return path
     .relative(PUBLIC_DIR, filePath)
     .split(path.sep)
@@ -215,89 +142,30 @@ function getRelativeMediaPath(filePath) {
 }
 
 function getPublicId(relativePath) {
-  return relativePath.replace(/\.[^.]+$/, "");
+  return `${CLOUDINARY_FOLDER}/${relativePath.replace(/\.[^.]+$/, "")}`;
 }
 
-function getCloudinaryPublicId(relativePath) {
-  return `${CLOUDINARY_FOLDER}/${getPublicId(relativePath)}`;
-}
+function getAssetFolder(relativePath) {
+  const directory = path.posix.dirname(relativePath);
 
-// ============================================
-// UPLOAD PARA CLOUDINARY
-// ============================================
-
-async function uploadMedia(filePath) {
-  const relativePath = getRelativeMediaPath(filePath);
-
-  const resourceType = getMediaType(filePath);
-
-  const publicId = getCloudinaryPublicId(relativePath);
-
-  log(
-    `Upload ${resourceType === "video" ? "VÍDEO" : "IMAGEM"}: ${relativePath}`
-  );
-
-  // Modo de simulação
-  if (DRY_RUN) {
-    return {
-      secure_url: `https://res.cloudinary.com/DRY_RUN/${resourceType}/upload/${publicId}`,
-      public_id: publicId,
-      resource_type: resourceType,
-    };
-  }
-
-  const result = await cloudinary.uploader.upload(
-    filePath,
-    {
-      public_id: publicId,
-      resource_type: resourceType,
-      overwrite: true,
-      invalidate: true,
-      use_filename: false,
-      unique_filename: false,
-      tags: ["website-migration"],
-    }
-  );
-
-  return result;
+  return directory === "."
+    ? CLOUDINARY_FOLDER
+    : `${CLOUDINARY_FOLDER}/${directory}`;
 }
 
 // ============================================
-// LER MAPA DE MIGRAÇÃO
+// MAPA JSON
 // ============================================
 
 async function readMap() {
   try {
-    const content = await fs.readFile(
-      MAP_FILE,
-      "utf8"
-    );
-
-    const map = JSON.parse(content);
-
-    if (
-      !map ||
-      typeof map !== "object" ||
-      Array.isArray(map)
-    ) {
-      throw new Error("Formato inválido do mapa.");
-    }
-
-    return map;
-  } catch (err) {
-    if (err.code === "ENOENT") {
-      return {};
-    }
-
-    throw new Error(
-      `Não foi possível ler o mapa: ${err.message}`
-    );
+    const content = await fs.readFile(MAP_FILE, "utf8");
+    return JSON.parse(content);
+  } catch (error) {
+    if (error.code === "ENOENT") return {};
+    throw error;
   }
 }
-
-// ============================================
-// GUARDAR MAPA DE MIGRAÇÃO
-// ============================================
 
 async function saveMap(map) {
   if (DRY_RUN) return;
@@ -307,46 +175,92 @@ async function saveMap(map) {
     JSON.stringify(map, null, 2),
     "utf8"
   );
-
-  log("Mapa de migração atualizado.");
 }
 
 // ============================================
-// CONSTRUIR SUBSTITUIÇÕES
+// UPLOAD
+// ============================================
+
+async function uploadMedia(filePath) {
+  const relativePath = getRelativePath(filePath);
+  const resourceType = getResourceType(filePath);
+
+  const publicId = getPublicId(relativePath);
+  const assetFolder = getAssetFolder(relativePath);
+
+  console.log(`\n→ ${relativePath}`);
+  console.log(`  Pasta: ${assetFolder}`);
+
+  if (DRY_RUN) {
+    console.log("  [SIMULAÇÃO] Upload não executado.");
+    return null;
+  }
+
+  const result = await cloudinary.uploader.upload(
+    filePath,
+    {
+      public_id: publicId,
+
+      // Pasta visual no Cloudinary
+      asset_folder: assetFolder,
+
+      // Compatibilidade com contas em modo
+      // de pastas fixas, quando aplicável
+      resource_type: resourceType,
+
+      overwrite: true,
+      invalidate: true,
+
+      use_filename: false,
+      unique_filename: false,
+
+      tags: [
+        "website-migration",
+        "jtours",
+      ],
+    }
+  );
+
+  if (!result.secure_url) {
+    throw new Error("Cloudinary não devolveu secure_url.");
+  }
+
+  console.log("  ✓ Upload concluído.");
+
+  return result;
+}
+
+// ============================================
+// SUBSTITUIR REFERÊNCIAS
 // ============================================
 
 function buildReplacementPairs(map) {
   const pairs = [];
 
-  for (const [localPath, info] of Object.entries(map)) {
-    if (!info?.url) continue;
+  for (const [originalPath, item] of Object.entries(map)) {
+    if (!item?.url || !item?.uploaded) continue;
 
-    const normalizedPath = localPath.replace(/\\/g, "/");
+    const normalized = originalPath.replace(/\\/g, "/");
 
     const variants = new Set([
-      `/${normalizedPath}`,
-      `public/${normalizedPath}`,
-      normalizedPath,
-      `/${encodeURI(normalizedPath)}`,
+      `/${normalized}`,
+      `public/${normalized}`,
+      `/${encodeURI(normalized)}`,
+      `public/${encodeURI(normalized)}`,
     ]);
 
     for (const variant of variants) {
-      pairs.push([variant, info.url]);
+      pairs.push([variant, item.url]);
     }
   }
 
-  // Substituir primeiro os caminhos mais longos
   return pairs.sort(
     (a, b) => b[0].length - a[0].length
   );
 }
 
-// ============================================
-// SUBSTITUIR REFERÊNCIAS NO PROJETO
-// ============================================
-
 async function replaceReferences(map) {
-  const sourceFiles = await walk(
+  const files = await walk(
     ROOT,
     (file) =>
       SOURCE_EXTENSIONS.has(
@@ -359,19 +273,18 @@ async function replaceReferences(map) {
   let changedFiles = 0;
   let totalReplacements = 0;
 
-  for (const filePath of sourceFiles) {
+  for (const filePath of files) {
     const relativeFile = path
       .relative(ROOT, filePath)
       .split(path.sep)
       .join("/");
 
-    // Não alterar ficheiros públicos nem ficheiros internos
     if (
       relativeFile === "cloudinary-migration-map.json" ||
       relativeFile.startsWith("scripts/") ||
       relativeFile.startsWith("public/") ||
       relativeFile === ".env.local" ||
-      relativeFile.endsWith(".bak")
+      relativeFile === ".env"
     ) {
       continue;
     }
@@ -402,7 +315,6 @@ async function replaceReferences(map) {
 
       if (matches?.length) {
         count += matches.length;
-
         updated = updated.replace(regex, cloudUrl);
       }
     }
@@ -411,24 +323,17 @@ async function replaceReferences(map) {
       changedFiles++;
       totalReplacements += count;
 
-      log(
-        `${relativeFile}: ${count} referências substituídas`
+      console.log(
+        `✓ ${relativeFile}: ${count} referências`
       );
 
       if (!DRY_RUN) {
-        await fs.writeFile(
-          filePath,
-          updated,
-          "utf8"
-        );
+        await fs.writeFile(filePath, updated, "utf8");
       }
     }
   }
 
-  return {
-    changedFiles,
-    totalReplacements,
-  };
+  return { changedFiles, totalReplacements };
 }
 
 // ============================================
@@ -436,151 +341,120 @@ async function replaceReferences(map) {
 // ============================================
 
 async function main() {
-  console.log("\n");
-  console.log("========================================");
-  console.log("      CLOUDINARY MEDIA MIGRATOR");
-  console.log("========================================\n");
+  console.log("\n====================================");
+  console.log("       JTours Cloudinary Migrator");
+  console.log("====================================\n");
 
-  log(`Projeto: ${ROOT}`);
-  log(`Pasta Cloudinary: ${CLOUDINARY_FOLDER}`);
+  console.log(`Pasta de destino: ${CLOUDINARY_FOLDER}`);
 
   if (DRY_RUN) {
-    warn("MODO SIMULAÇÃO ATIVADO.");
+    console.log("MODO SIMULAÇÃO ATIVADO.\n");
   }
 
-  if (FORCE) {
-    warn("MODO FORCE ATIVADO.");
-  }
+  await fs.access(PUBLIC_DIR);
 
-  // Verificar pasta public
-  await fs.access(PUBLIC_DIR).catch(() => {
-    throw new Error("Pasta public/ não encontrada.");
-  });
+  configureCloudinary();
 
-  // Validar credenciais
-  validateConfig();
-
-  // Encontrar imagens e vídeos
-  const mediaFiles = await walk(
+  const files = await walk(
     PUBLIC_DIR,
-    (file) => getMediaType(file) !== null
+    (file) => getResourceType(file) !== null
   );
 
-  if (mediaFiles.length === 0) {
-    log("Nenhuma imagem ou vídeo encontrado.");
+  if (!files.length) {
+    console.log("Nenhuma imagem ou vídeo encontrado.");
     return;
   }
 
-  const imageCount = mediaFiles.filter(
-    (file) => getMediaType(file) === "image"
-  ).length;
+  const images = files.filter(
+    (file) => getResourceType(file) === "image"
+  );
 
-  const videoCount = mediaFiles.filter(
-    (file) => getMediaType(file) === "video"
-  ).length;
+  const videos = files.filter(
+    (file) => getResourceType(file) === "video"
+  );
 
-  console.log("\n----------------------------------------");
-  log(`Total de ficheiros: ${mediaFiles.length}`);
-  log(`Imagens: ${imageCount}`);
-  log(`Vídeos: ${videoCount}`);
-  console.log("----------------------------------------\n");
+  console.log(`\nImagens: ${images.length}`);
+  console.log(`Vídeos: ${videos.length}`);
+  console.log(`Total: ${files.length}\n`);
 
   const map = await readMap();
 
   let uploaded = 0;
-  let skipped = 0;
   let failed = 0;
 
-  // Processar cada ficheiro
-  for (const filePath of mediaFiles) {
-    const relativePath = getRelativeMediaPath(filePath);
+  for (const filePath of files) {
+    const relativePath = getRelativePath(filePath);
 
     try {
-      // Evitar uploads repetidos
-      if (
-        map[relativePath]?.url &&
-        !FORCE
-      ) {
-        log(`Já migrado: ${relativePath}`);
-        skipped++;
-        continue;
-      }
-
+      // Faz upload novamente para garantir que o
+      // Cloudinary contém efetivamente o ficheiro.
       const result = await uploadMedia(filePath);
+
+      if (!result) continue;
 
       map[relativePath] = {
         url: result.secure_url,
         publicId: result.public_id,
+        assetFolder: result.asset_folder,
         resourceType: result.resource_type,
+        uploaded: true,
         migratedAt: new Date().toISOString(),
       };
 
       uploaded++;
 
-      log(`Concluído: ${relativePath}`);
-    } catch (err) {
+      // Guardar progressivamente para não perder
+      // o resultado dos uploads anteriores.
+      await saveMap(map);
+
+    } catch (error) {
       failed++;
 
-      error(
-        `Falha ao enviar ${relativePath}: ${err.message}`
+      console.error(
+        `✗ Erro em ${relativePath}:`,
+        error.message
       );
     }
   }
 
-  // Guardar URLs
   await saveMap(map);
 
-  // Substituir referências locais
-  const {
-    changedFiles,
-    totalReplacements,
-  } = await replaceReferences(map);
+  let changedFiles = 0;
+  let totalReplacements = 0;
 
-  // Relatório final
-  console.log("\n");
-  console.log("========================================");
-  console.log("         RESULTADO DA MIGRAÇÃO");
-  console.log("========================================");
+  if (!DRY_RUN) {
+    const result = await replaceReferences(map);
 
-  console.log(`Ficheiros encontrados: ${mediaFiles.length}`);
-  console.log(`Imagens: ${imageCount}`);
-  console.log(`Vídeos: ${videoCount}`);
+    changedFiles = result.changedFiles;
+    totalReplacements = result.totalReplacements;
+  }
 
-  console.log("----------------------------------------");
+  console.log("\n====================================");
+  console.log("          RELATÓRIO FINAL");
+  console.log("====================================");
 
-  console.log(`Uploads realizados: ${uploaded}`);
-  console.log(`Ficheiros já migrados: ${skipped}`);
+  console.log(`Imagens encontradas: ${images.length}`);
+  console.log(`Vídeos encontrados: ${videos.length}`);
+  console.log(`Uploads concluídos: ${uploaded}`);
   console.log(`Uploads falhados: ${failed}`);
-
-  console.log("----------------------------------------");
-
   console.log(`Ficheiros alterados: ${changedFiles}`);
   console.log(`Referências substituídas: ${totalReplacements}`);
 
-  console.log("----------------------------------------");
-
   if (DRY_RUN) {
-    console.log("SIMULAÇÃO CONCLUÍDA.");
-    console.log("Nenhum upload ou ficheiro foi alterado.");
+    console.log("\nSimulação terminada. Nenhuma alteração realizada.");
   } else {
-    console.log("MIGRAÇÃO CONCLUÍDA.");
-    console.log(`Mapa: ${MAP_FILE}`);
-    console.log("Ficheiros originais preservados.");
-    console.log("Nenhum backup .bak foi criado.");
+    console.log("\nMigração concluída.");
+    console.log(`Mapa guardado: ${MAP_FILE}`);
   }
 
-  console.log("========================================\n");
+  console.log("====================================\n");
 
   if (failed > 0) {
     process.exitCode = 1;
   }
 }
 
-// ============================================
-// INICIAR
-// ============================================
-
-main().catch((err) => {
-  console.error("\nErro inesperado:", err.message);
+main().catch((error) => {
+  console.error("\nErro fatal:", error.message);
   process.exitCode = 1;
 });
