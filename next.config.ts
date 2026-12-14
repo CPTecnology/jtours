@@ -2,13 +2,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-
   images: {
     remotePatterns: [
       {
@@ -19,19 +12,9 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "images.unsplash.com",
-        pathname: "/photo-1533473359331-0135ef1b58bf",
-        search: "?auto=format&fit=crop&w=900&q=85",
+        pathname: "/**",
       },
     ],
-  },
-
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
 };
 
