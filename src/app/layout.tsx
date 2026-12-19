@@ -9,19 +9,13 @@ import ContactWidget from "../components/shared/ContactWidget";
 
 import { LanguageProvider } from "./context/LanguageContext";
 
-// ==========================================
-// CONFIGURAÇÃO DO WEBSITE
-// ==========================================
-
 const SITE_NAME = "J&Tour";
+const SITE_URL = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL || "https://jtourmaio.cv"
+);
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
-  ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
-  : new URL("https://jtours.cv");
-
-// ==========================================
-// METADATA E SEO
-// ==========================================
+const DESCRIPTION =
+  "Descubra a Ilha do Maio, Cabo Verde, com a J&Tour. Explore praias paradisíacas, passeios turísticos, experiências culturais e aventuras autênticas.";
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
@@ -29,78 +23,52 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
 
   title: {
-    default: "J&Tour | Descubra a Magia do Maio",
+    default: "J&Tour | Tours, Praias e Experiências na Ilha do Maio",
     template: "%s | J&Tour",
   },
 
-  description:
-    "Explore a Ilha do Maio, Cabo Verde, com a J&Tour. Descubra praias paradisíacas, passeios turísticos, experiências culturais e aventuras inesquecíveis.",
+  description: DESCRIPTION,
 
   keywords: [
     "J&Tour",
     "Ilha do Maio",
     "Djarmai",
     "Cabo Verde",
-    "Turismo no Maio",
-    "Tours turísticos",
-    "Passeios no Maio",
-    "Praias de Cabo Verde",
-    "Experiências turísticas",
+    "Turismo na Ilha do Maio",
+    "Tours na Ilha do Maio",
+    "Passeios turísticos",
+    "Praias do Maio",
+    "Turismo em Cabo Verde",
   ],
 
   authors: [{ name: "J&Tour" }],
-  creator: "J&Tour",
-  publisher: "J&Tour",
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
 
   category: "travel",
 
   alternates: {
     canonical: "/",
-    languages: {
-      "pt-CV": "/",
-      "en": "/",
-    },
   },
 
   icons: {
-    icon: [
-      {
-        url: "/images/logo/logo.jpg",
-        sizes: "any",
-      },
-      {
-        url: "/images/logo/logo.jpg",
-        type: "image/png",
-        sizes: "32x32",
-      },
-    ],
-    apple: [
-      {
-        url: "/images/logo/logo.jpg",
-        sizes: "180x180",
-        type: "image/png",
-      },
-    ],
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
 
   openGraph: {
     type: "website",
     locale: "pt_CV",
-    alternateLocale: ["en_US"],
-    url: SITE_URL,
+    url: SITE_URL.toString(),
     siteName: SITE_NAME,
-
     title: "J&Tour | Descubra a Magia do Maio",
-
-    description:
-      "Descubra a beleza natural da Ilha do Maio com experiências autênticas, tours guiados e momentos inesquecíveis.",
-
+    description: DESCRIPTION,
     images: [
       {
         url: "/images/hero/fundd.jpg",
         width: 1200,
         height: 630,
-        alt: "J&Tour - Descubra a Ilha do Maio",
+        alt: "J&Tour - Descubra a Ilha do Maio, Cabo Verde",
       },
     ],
   },
@@ -108,16 +76,13 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "J&Tour | Descubra a Magia do Maio",
-    description:
-      "Explore a Ilha do Maio com experiências únicas em Cabo Verde.",
-
+    description: DESCRIPTION,
     images: ["/images/hero/fundd.jpg"],
   },
 
   robots: {
     index: true,
     follow: true,
-
     googleBot: {
       index: true,
       follow: true,
@@ -128,20 +93,12 @@ export const metadata: Metadata = {
   },
 };
 
-// ==========================================
-// VIEWPORT
-// ==========================================
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#103D32",
   colorScheme: "light",
 };
-
-// ==========================================
-// ROOT LAYOUT
-// ==========================================
 
 export default function RootLayout({
   children,
@@ -151,23 +108,15 @@ export default function RootLayout({
   return (
     <html lang="pt">
       <body className="min-h-screen bg-white antialiased">
-
         <LanguageProvider>
-
-
-
-          {/* Cabeçalho */}
           <Header />
 
-          {/* Conteúdo principal */}
           <main id="main-content">
             {children}
           </main>
 
-          {/* Rodapé */}
           <Footer />
 
-          {/* Contactos flutuantes */}
           <ContactWidget
             phone="+2389708809"
             whatsapp="2389261128"
@@ -177,9 +126,7 @@ export default function RootLayout({
             whatsappMessage="Olá! Gostaria de obter mais informações sobre os vossos serviços."
             position="right"
           />
-
         </LanguageProvider>
-
       </body>
     </html>
   );
