@@ -10,20 +10,18 @@ import ContactWidget from "../components/shared/ContactWidget";
 import { LanguageProvider } from "./context/LanguageContext";
 
 const SITE_NAME = "J&Tour";
-const SITE_URL = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL || "https://jtourmaio.cv"
-);
+const SITE_URL = "https://jtourmaio.cv";
 
 const DESCRIPTION =
-  "Descubra a Ilha do Maio, Cabo Verde, com a J&Tour. Explore praias paradisíacas, passeios turísticos, experiências culturais e aventuras autênticas.";
+  "Explore a Ilha do Maio, Cabo Verde, com a J&Tour. Descubra praias paradisíacas, passeios turísticos, experiências culturais e aventuras inesquecíveis.";
 
 export const metadata: Metadata = {
-  metadataBase: SITE_URL,
+  metadataBase: new URL(SITE_URL),
 
   applicationName: SITE_NAME,
 
   title: {
-    default: "J&Tour | Tours, Praias e Experiências na Ilha do Maio",
+    default: "J&Tour | Descubra a Magia da Ilha do Maio",
     template: "%s | J&Tour",
   },
 
@@ -34,48 +32,49 @@ export const metadata: Metadata = {
     "Ilha do Maio",
     "Djarmai",
     "Cabo Verde",
-    "Turismo na Ilha do Maio",
-    "Tours na Ilha do Maio",
-    "Passeios turísticos",
-    "Praias do Maio",
-    "Turismo em Cabo Verde",
+    "Turismo no Maio",
+    "Maio Island Tours",
+    "Maio Island Tourism",
+    "Tours in Cape Verde",
+    "Cape Verde beaches",
+    "Cultural experiences in Maio",
+    "Private tours Maio",
   ],
 
-  authors: [{ name: "J&Tour" }],
+  authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
 
   category: "travel",
 
-  alternates: {
-    canonical: "/",
-  },
-
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/images/logo/logo.jpg" },
+      { url: "/images/logo/logo.jpg" , type: "image/png" },
+    ],
+    apple: "/images/logo/logo.jpg" ,
   },
 
   openGraph: {
     type: "website",
-    locale: "pt_CV",
-    url: SITE_URL.toString(),
     siteName: SITE_NAME,
-    title: "J&Tour | Descubra a Magia do Maio",
+    locale: "pt_CV",
+    alternateLocale: ["en_US"],
+    title: "J&Tour | Discover the Magic of Maio Island",
     description: DESCRIPTION,
     images: [
       {
         url: "/images/hero/fundd.jpg",
         width: 1200,
         height: 630,
-        alt: "J&Tour - Descubra a Ilha do Maio, Cabo Verde",
+        alt: "J&Tour - Discover Maio Island, Cape Verde",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "J&Tour | Descubra a Magia do Maio",
+    title: "J&Tour | Discover Maio Island",
     description: DESCRIPTION,
     images: ["/images/hero/fundd.jpg"],
   },
@@ -106,7 +105,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt">
+    <html lang="pt-CV">
       <body className="min-h-screen bg-white antialiased">
         <LanguageProvider>
           <Header />
