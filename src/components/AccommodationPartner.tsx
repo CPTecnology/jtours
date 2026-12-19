@@ -31,6 +31,8 @@ const content = {
     description:
       "No coração de Porto Inglês, perto de tudo o que precisa. Descubra o Residencial Porto Inglês, uma opção de alojamento independente recomendada pela JTours para complementar a sua estadia na Ilha do Maio.",
     tagline: "Conforto · Hospitalidade · Boa localização",
+    groupDiscount:
+      "5% de desconto no Residencial para grupos com mais de 6 pessoas.",
     location: "Porto Inglês · Ilha do Maio",
     partner: "Alojamento independente recomendado pela JTours",
     roomsTitle: "OS NOSSOS QUARTOS",
@@ -61,6 +63,8 @@ const content = {
     description:
       "In the heart of Porto Inglês, close to everything you need. Discover Residencial Porto Inglês, an independent accommodation option recommended by JTours to complement your stay on Maio Island.",
     tagline: "Comfort · Hospitality · Great location",
+    groupDiscount:
+      "5% discount at the accommodation for groups of more than 6 people.",
     location: "Porto Inglês · Maio Island",
     partner: "Independent accommodation recommended by JTours",
     roomsTitle: "OUR ROOMS",
@@ -182,6 +186,11 @@ export default function AccommodationPartner({
 
               <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#e4c66b]/90 sm:text-[11px] sm:tracking-[0.22em]">
                 {t.tagline}
+              </p>
+
+              <p className="mt-5 flex max-w-xl items-center gap-2 rounded-xl border border-[#e4c267]/35 bg-white/10 px-4 py-3 text-sm font-semibold leading-6 text-[#f3d982] backdrop-blur-sm">
+                <Sparkles size={18} className="shrink-0" />
+                {t.groupDiscount}
               </p>
 
               <div className="mt-6 flex items-start gap-3 sm:mt-7">

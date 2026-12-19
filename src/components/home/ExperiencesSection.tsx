@@ -32,9 +32,9 @@ const officialPrices: Record<string, PriceInfo> = {
   "areas-protegidas": {
     type: "group",
     prices: [
-      { group: "1–2 pessoas", price: 75 },
-      { group: "3–4 pessoas", price: 65 },
-      { group: "5–7 pessoas", price: 55 },
+      { group: "1–4 pessoas", price: 70 },
+      { group: "5–9 pessoas", price: 55 },
+      { group: "10–30+ pessoas", price: 40 },
     ],
   },
   "rota-sal": {

@@ -11,22 +11,23 @@ export default function Hero() {
 
   return (
     <section className="relative flex min-h-[750px] items-center overflow-hidden bg-[#103d32] md:min-h-[850px]">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-t from-[#f5f1e7] to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-t from-[#f5f1e7] to-transparent" />
 
       <video
         autoPlay
         loop
         muted
         playsInline
-        preload="auto"
-        poster="/video/maio.mp4"
+        preload="metadata"
+        poster="https://res.cloudinary.com/lveanbak/image/upload/f_auto,q_auto/jtours/images/maio-poster"
         className="absolute inset-0 h-full w-full object-cover"
       >
-        <source src="/videos/maio.mp4" type="video/mp4" />O teu navegador não
-        suporta a reprodução de vídeos
-        
+        <source
+          src="https://res.cloudinary.com/lveanbak/video/upload/f_auto,q_auto,vc_auto,w_1920,so_0/jtours/videos/maio.mp4"
+          type="video/mp4"
+        />
+        O teu navegador não suporta a reprodução de vídeos.
       </video>
-
       <div className="absolute inset-0 bg-gradient-to-r from-white/30 via-white/15 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-white/40 via-transparent to-black/20" />
 

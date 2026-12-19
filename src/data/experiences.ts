@@ -25,16 +25,17 @@ export const experiences: Experience[] = [
     title: "Áreas Protegidas e Cultura",
     subtitle: "Descobre a fauna e a cultura local dos Maenses.",
     description:
-      "Uma experiência de contacto com a fauna e a cultura local dos Maenses. Inclui transporte, guia, almoço, lanche e banho numa das melhores praias da Ilha do Maio.",
+      "Uma experiência de contacto com a fauna e a cultura local dos Maenses. Inclui carro, guia, almoço tradicional e meia hora para um banho numa linda praia da Ilha do Maio.",
     location: "Diferentes localidades da Ilha do Maio",
     duration: "Dia inteiro",
-    participants: "Até 7 participantes",
+    participants: "Grupos de 1 a 30+ pessoas",
     image: "/images/gallery/gale16.jpeg",
     highlights: [
       "Contacto com a fauna local",
       "Conhecimento da cultura Maense",
-      "Transporte e acompanhamento por guia",
-      "Almoço, lanche e banho na praia",
+      "Carro e acompanhamento por guia",
+      "Almoço tradicional",
+      "Meia hora para um banho numa linda praia",
     ],
     gallery: [
       "/images/gallery/gale18.jpg",
@@ -43,9 +44,9 @@ export const experiences: Experience[] = [
       "/images/gallery/gale21.jpg",
     ],
     prices: [
-      { people: "1–2 pessoas", amount: 75 },
-      { people: "3–4 pessoas", amount: 65 },
-      { people: "5–7 pessoas", amount: 55 },
+      { people: "1–4 pessoas", amount: 70 },
+      { people: "5–9 pessoas", amount: 55 },
+      { people: "10–30+ pessoas", amount: 40 },
     ],
   },
   {

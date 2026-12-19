@@ -51,6 +51,7 @@ export default function ExperiencesCatalog() {
         people: "People",
         location: "Location",
         price: "Price",
+        perPerson: "per person",
         details: "Explore experience",
         book: "Book now",
         empty: "No experiences found in this category.",
@@ -66,6 +67,7 @@ export default function ExperiencesCatalog() {
         people: "Pessoas",
         location: "Localização",
         price: "Preço",
+        perPerson: "por pessoa",
         details: "Explorar experiência",
         book: "Reservar",
         empty: "Não existem experiências nesta categoria.",
@@ -234,7 +236,8 @@ export default function ExperiencesCatalog() {
                 {isEnglish ? "From" : "Desde"} €
                 {Math.min(
                   ...experience.prices.map((price) => price.amount)
-                )}
+                )}{" "}
+                {labels.perPerson}
               </span>
             </div>
           </div>
