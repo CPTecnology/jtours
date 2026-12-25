@@ -52,13 +52,13 @@ export default function FinalCTA() {
           </Link>
 
           <a
-            href="https://wa.me/23892611128"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-14 items-center justify-center rounded-full border border-[#574b21] px-8 text-xs font-bold uppercase tracking-wide text-white transition-all hover:border-[#d8bd55] hover:bg-white/10"
-          >
-            {content.secondary}
-          </a>
+  href="https://wa.me/2389261128?text=Ol%C3%A1!%20Gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20vossos%20servi%C3%A7os."
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-flex min-h-14 items-center justify-center rounded-full border border-[#574b21] px-8 text-xs font-bold uppercase tracking-wide text-white transition-all hover:border-[#d8bd55] hover:bg-white/10"
+>
+  {content.secondary}
+</a>
         </div>
       </motion.div>
      

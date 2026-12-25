@@ -21,54 +21,256 @@ import {
   Sparkles,
   Users,
   Waves,
-  X,
   UserRound,
   ClipboardCheck,
   Phone,
 } from "lucide-react";
 
 import FinalCTA from "@/src/components/home/FinalCTA";
+import { useLanguage } from "@/src/app/context/LanguageContext";
 
 const WHATSAPP_NUMBER = "2389261128";
 
 const experiences = [
   {
     title: "Tour Completo pela Ilha do Maio",
+    titleEn: "Complete Maio Island Tour",
     description: "Descubra os principais pontos de interesse da ilha.",
+    descriptionEn: "Discover the island's main attractions.",
     duration: "A combinar",
     icon: Compass,
   },
   {
     title: "Observação Responsável de Tartarugas",
+    titleEn: "Responsible Turtle Watching",
     description: "Uma experiência de contacto responsável com a natureza.",
+    descriptionEn: "A responsible nature and wildlife experience.",
     duration: "A combinar",
     icon: Leaf,
   },
   {
     title: "Expedição Dunas de Morrinho e Salinas",
+    titleEn: "Morrinho Dunes and Salt Pans Expedition",
     description: "Explore paisagens naturais e tradições locais.",
+    descriptionEn: "Explore natural landscapes and local traditions.",
     duration: "A combinar",
     icon: Waves,
   },
   {
     title: "Aventura no Mar e Atividades Desportivas",
+    titleEn: "Ocean Adventure and Sports Activities",
     description: "Descubra o Atlântico através de atividades no mar.",
+    descriptionEn: "Discover the Atlantic through ocean activities.",
     duration: "A combinar",
     icon: Waves,
   },
   {
     title: "Campismo e Lazer sob as Estrelas",
+    titleEn: "Camping and Leisure under the Stars",
     description: "Desfrute de momentos especiais ao ar livre.",
+    descriptionEn: "Enjoy special moments in the great outdoors.",
     duration: "A combinar",
     icon: Sparkles,
   },
   {
     title: "Transfers Privados – Aeroporto e Porto",
+    titleEn: "Private Transfers – Airport and Port",
     description: "Transporte privado para uma chegada tranquila.",
+    descriptionEn: "Private transport for a smooth arrival.",
     duration: "A combinar",
     icon: MapPin,
   },
 ];
+
+const bookingCopy = {
+  pt: {
+    duration: "A combinar",
+    header: "Pedido de reserva",
+    headerDescription: "Prepare a sua próxima experiência na Ilha do Maio.",
+    process: "Processo de reserva",
+    experiencesSection: "EXPERIÊNCIAS",
+    steps: ["Experiência", "Os seus dados", "Revisão"],
+    chooseExperience: "Que experiência quer reservar?",
+    chooseExperienceDescription:
+      "Pode selecionar várias experiências para a mesma reserva.",
+    travelDate: "Quando pretende viajar?",
+    travelDateDescription: "Indique a data e o número de participantes.",
+    preferredDate: "Data preferencial",
+    participants: "Participantes",
+    decreaseParticipants: "Diminuir participantes",
+    increaseParticipants: "Aumentar participantes",
+    continue: "Continuar",
+    customerDetails: "Os seus dados",
+    customerDetailsDescription:
+      "Precisamos de algumas informações para entrar em contacto consigo e confirmar a reserva.",
+    fullName: "Nome completo",
+    namePlaceholder: "Ex: Maria Silva",
+    whatsappNumber: "Número WhatsApp",
+    countryCallingCode: "Indicativo do país",
+    countryPrompt: "Selecione o país e introduza o seu número de WhatsApp.",
+    specialRequests: "Pedidos especiais",
+    optional: "opcional",
+    specialRequestsPlaceholder:
+      "Alojamento, horários preferidos, necessidades especiais ou outras informações...",
+    back: "Voltar",
+    reviewBooking: "Rever reserva",
+    reviewTitle: "Revise a sua reserva",
+    reviewDescription:
+      "Confirme se todos os dados estão corretos antes de enviar o pedido.",
+    selectedExperiences: "Experiências selecionadas",
+    edit: "Editar",
+    dateAndParticipants: "Data e participantes",
+    customerData: "Dados do cliente",
+    name: "Nome",
+    email: "Email",
+    whatsapp: "WhatsApp",
+    specialRequestsSection: "Pedidos especiais",
+    noAdditionalInfo: "Sem informações adicionais.",
+    requestNotice:
+      "O envio deste pedido não representa uma confirmação automática da reserva. A equipa J&Tour entrará em contacto para confirmar a disponibilidade e o orçamento.",
+    sendWhatsapp: "Enviar pedido pelo WhatsApp",
+    requestSubjectToConfirmation: "Pedido sujeito a confirmação",
+    directSupport: "Atendimento direto",
+    errors: {
+      selectExperience: "Seleciona pelo menos uma experiência.",
+      selectDate: "Seleciona uma data preferencial.",
+      dateInPast: "A data não pode ser anterior a hoje.",
+      invalidParticipants: "Indica um número de participantes válido.",
+      enterName: "Introduz o teu nome completo.",
+      enterEmail: "Introduz o teu email.",
+      invalidEmail: "Introduz um endereço de email válido.",
+      enterPhone: "Introduz o teu número de telefone.",
+      invalidPhone: "Verifica o número de telefone introduzido.",
+    },
+    requestMessage: "Olá J&Tour! Gostaria de solicitar uma reserva.",
+    reservationDetails: "DETALHES DA RESERVA",
+    customerSection: "DADOS DO CLIENTE",
+    additionalRequests: "PEDIDOS ESPECIAIS",
+    preferredDateLabel: "Data preferencial",
+    participantsLabel: "Participantes",
+    additionalInfo: "Sem informações adicionais.",
+    confirmationRequest:
+      "Aguardo a confirmação da disponibilidade e do orçamento total.",
+    thankYou: "Obrigado!",
+    countries: {
+      "Cabo Verde": "Cabo Verde",
+      Portugal: "Portugal",
+      Brasil: "Brasil",
+      Angola: "Angola",
+      Senegal: "Senegal",
+      França: "França",
+      Espanha: "Espanha",
+      Alemanha: "Alemanha",
+      "Reino Unido": "Reino Unido",
+      "Estados Unidos": "Estados Unidos",
+      Canadá: "Canadá",
+      Itália: "Itália",
+      "Países Baixos": "Países Baixos",
+      Luxemburgo: "Luxemburgo",
+      Marrocos: "Marrocos",
+      "Guiné-Bissau": "Guiné-Bissau",
+      Moçambique: "Moçambique",
+    },
+  },
+  en: {
+    duration: "To be arranged",
+    header: "Booking Request",
+    headerDescription: "Plan your next experience on Maio Island.",
+    process: "Booking process",
+    experiencesSection: "EXPERIENCES",
+    steps: ["Experience", "Your details", "Review"],
+    chooseExperience: "Which experience would you like to book?",
+    chooseExperienceDescription:
+      "You can select multiple experiences for the same booking.",
+    travelDate: "When would you like to travel?",
+    travelDateDescription: "Choose your preferred date and group size.",
+    preferredDate: "Preferred date",
+    participants: "Participants",
+    decreaseParticipants: "Decrease participants",
+    increaseParticipants: "Increase participants",
+    continue: "Continue",
+    customerDetails: "Your details",
+    customerDetailsDescription:
+      "We need a few details to contact you and confirm your booking.",
+    fullName: "Full name",
+    namePlaceholder: "e.g. Maria Silva",
+    whatsappNumber: "WhatsApp number",
+    countryCallingCode: "Country calling code",
+    countryPrompt: "Select your country and enter your WhatsApp number.",
+    specialRequests: "Special requests",
+    optional: "optional",
+    specialRequestsPlaceholder:
+      "Accommodation, preferred times, special requirements or other information...",
+    back: "Back",
+    reviewBooking: "Review booking",
+    reviewTitle: "Review your booking",
+    reviewDescription: "Check that all details are correct before submitting.",
+    selectedExperiences: "Selected experiences",
+    edit: "Edit",
+    dateAndParticipants: "Date and participants",
+    customerData: "Customer details",
+    name: "Name",
+    email: "Email",
+    whatsapp: "WhatsApp",
+    specialRequestsSection: "Special requests",
+    noAdditionalInfo: "No additional information.",
+    requestNotice:
+      "Submitting this request does not automatically confirm your booking. The J&Tour team will contact you to confirm availability and the total price.",
+    sendWhatsapp: "Send request via WhatsApp",
+    requestSubjectToConfirmation: "Request subject to confirmation",
+    directSupport: "Direct assistance",
+    errors: {
+      selectExperience: "Please select at least one experience.",
+      selectDate: "Please select a preferred date.",
+      dateInPast: "The date cannot be earlier than today.",
+      invalidParticipants: "Please enter a valid number of participants.",
+      enterName: "Please enter your full name.",
+      enterEmail: "Please enter your email address.",
+      invalidEmail: "Please enter a valid email address.",
+      enterPhone: "Please enter your phone number.",
+      invalidPhone: "Please check the phone number you entered.",
+    },
+    requestMessage: "Hello J&Tour! I would like to request a booking.",
+    reservationDetails: "BOOKING DETAILS",
+    customerSection: "CUSTOMER DETAILS",
+    additionalRequests: "SPECIAL REQUESTS",
+    preferredDateLabel: "Preferred date",
+    participantsLabel: "Participants",
+    additionalInfo: "No additional information.",
+    confirmationRequest:
+      "I look forward to confirmation of availability and the total price.",
+    thankYou: "Thank you!",
+    countries: {
+      "Cabo Verde": "Cape Verde",
+      Portugal: "Portugal",
+      Brasil: "Brazil",
+      Angola: "Angola",
+      Senegal: "Senegal",
+      França: "France",
+      Espanha: "Spain",
+      Alemanha: "Germany",
+      "Reino Unido": "United Kingdom",
+      "Estados Unidos": "United States",
+      Canadá: "Canada",
+      Itália: "Italy",
+      "Países Baixos": "Netherlands",
+      Luxemburgo: "Luxembourg",
+      Marrocos: "Morocco",
+      "Guiné-Bissau": "Guinea-Bissau",
+      Moçambique: "Mozambique",
+    },
+  },
+} as const;
+
+type BookingError = keyof (typeof bookingCopy)["pt"]["errors"];
+type BookingErrors = {
+  experiences: BookingError | "";
+  date: BookingError | "";
+  participants: BookingError | "";
+  name: BookingError | "";
+  email: BookingError | "";
+  phone: BookingError | "";
+};
 
 const COUNTRY_CODES = [
   { country: "Cabo Verde", flag: "🇨🇻", code: "+238" },
@@ -89,7 +291,7 @@ const COUNTRY_CODES = [
   { country: "Guiné-Bissau", flag: "🇬🇼", code: "+245" },
   { country: "Moçambique", flag: "🇲🇿", code: "+258" },
   { country: "Estados Unidos", flag: "🇺🇸", code: "+1" },
-];
+] as const;
 
 type FormData = {
   experiences: string[];
@@ -132,13 +334,16 @@ function getTodayDateValue() {
 }
 
 export default function BookingForm() {
+  const { language } = useLanguage();
+  const isEnglish = language === "en";
+  const text = bookingCopy[language];
   const dateInputRef = useRef<HTMLInputElement>(null);
 
   const [form, setForm] = useState<FormData>(initialForm);
   const [currentStep, setCurrentStep] = useState(1);
   const [phoneCountryCode, setPhoneCountryCode] = useState("+238");
 
-  const [errors, setErrors] = useState({
+  const [errors, setErrors] = useState<BookingErrors>({
     experiences: "",
     date: "",
     participants: "",
@@ -154,6 +359,8 @@ export default function BookingForm() {
       ),
     [form.experiences]
   );
+  const getExperienceTitle = (experience: (typeof experiences)[number]) =>
+    isEnglish ? experience.titleEn : experience.title;
 
   useEffect(() => {
     dateInputRef.current?.setAttribute("min", getTodayDateValue());
@@ -217,21 +424,21 @@ export default function BookingForm() {
 
   // Validar a primeira etapa
   const validateExperienceStep = () => {
-    const nextErrors = {
+    const nextErrors: BookingErrors = {
       experiences:
         form.experiences.length === 0
-          ? "Seleciona pelo menos uma experiência."
+          ? "selectExperience"
           : "",
       date: !form.date
-        ? "Seleciona uma data preferencial."
+        ? "selectDate"
         : form.date < getTodayDateValue()
-          ? "A data não pode ser anterior a hoje."
+          ? "dateInPast"
           : "",
       participants:
         !form.participants ||
         Number(form.participants) < 1 ||
         Number(form.participants) > 100
-          ? "Indica um número de participantes válido."
+          ? "invalidParticipants"
           : "",
       name: "",
       email: "",
@@ -251,23 +458,23 @@ export default function BookingForm() {
   const validateContactStep = () => {
     const cleanPhone = form.phone.replace(/\D/g, "");
 
-    const nextErrors = {
+    const nextErrors: BookingErrors = {
       experiences: "",
       date: "",
       participants: "",
       name: !form.name.trim()
-        ? "Introduz o teu nome completo."
+        ? "enterName"
         : "",
       email: !form.email.trim()
-        ? "Introduz o teu email."
+        ? "enterEmail"
         : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
-          ? "Introduz um endereço de email válido."
+          ? "invalidEmail"
           : "",
       phone:
         !cleanPhone
-          ? "Introduz o teu número de telefone."
+          ? "enterPhone"
           : cleanPhone.length < 5 || cleanPhone.length > 15
-            ? "Verifica o número de telefone introduzido."
+            ? "invalidPhone"
             : "",
     };
 
@@ -328,40 +535,48 @@ export default function BookingForm() {
     const fullPhone = `${phoneCountryCode}${form.phone.replace(/\D/g, "")}`;
 
     const message = `
-Olá J&Tour! Gostaria de solicitar uma reserva.
+${text.requestMessage}
 
 ━━━━━━━━━━━━━━━━━━
-*EXPERIÊNCIAS*
+*${text.experiencesSection}*
 ━━━━━━━━━━━━━━━━━━
 
 ${form.experiences
-  .map((experience, index) => `${index + 1}. ${experience}`)
+  .map((experience, index) => {
+    const selectedExperience = experiences.find(
+      (item) => item.title === experience,
+    );
+
+    return `${index + 1}. ${
+      selectedExperience ? getExperienceTitle(selectedExperience) : experience
+    }`;
+  })
   .join("\n")}
 
 ━━━━━━━━━━━━━━━━━━
-*DETALHES DA RESERVA*
+*${text.reservationDetails}*
 ━━━━━━━━━━━━━━━━━━
 
-*Data preferencial:* ${form.date}
-*Participantes:* ${form.participants}
+*${text.preferredDateLabel}:* ${form.date}
+*${text.participantsLabel}:* ${form.participants}
 
 ━━━━━━━━━━━━━━━━━━
-*DADOS DO CLIENTE*
+*${text.customerSection}*
 ━━━━━━━━━━━━━━━━━━
 
-*Nome:* ${form.name}
+*${text.name}:* ${form.name}
 *Email:* ${form.email}
 *WhatsApp:* ${fullPhone}
 
 ━━━━━━━━━━━━━━━━━━
-*PEDIDOS ESPECIAIS*
+*${text.additionalRequests}*
 ━━━━━━━━━━━━━━━━━━
 
-${form.message.trim() || "Sem informações adicionais."}
+${form.message.trim() || text.additionalInfo}
 
-Aguardo a confirmação da disponibilidade e do orçamento total.
+${text.confirmationRequest}
 
-Obrigado!
+${text.thankYou}
     `.trim();
 
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -372,9 +587,9 @@ Obrigado!
   };
 
   const steps = [
-    { number: 1, label: "Experiência" },
-    { number: 2, label: "Os seus dados" },
-    { number: 3, label: "Revisão" },
+    { number: 1, label: text.steps[0] },
+    { number: 2, label: text.steps[1] },
+    { number: 3, label: text.steps[2] },
   ];
 
   return (
@@ -418,11 +633,11 @@ Obrigado!
 
                 <div>
                   <h2 className="font-serif text-2xl font-bold text-[#d8bd55]">
-                    Pedido de reserva
+                    {text.header}
                   </h2>
 
                   <p className="mt-1 text-xs text-[#464b48]">
-                    Prepare a sua próxima experiência na Ilha do Maio.
+                    {text.headerDescription}
                   </p>
                 </div>
               </div>
@@ -433,7 +648,7 @@ Obrigado!
               <div className="mb-10">
                 <div className="mb-5 flex items-center justify-between gap-3">
                   <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#103d32] sm:text-[11px]">
-                    Processo de reserva
+                    {text.process}
                   </span>
 
                   <span className="text-xs font-bold tabular-nums text-[#78847d]">
@@ -497,12 +712,11 @@ Obrigado!
 
                         <div>
                           <h3 className="font-serif text-xl font-bold text-[#103d32]">
-                            Que experiência quer reservar?
+                            {text.chooseExperience}
                           </h3>
 
                           <p className="mt-1 text-sm leading-5 text-[#89948d]">
-                            Pode selecionar várias experiências para a mesma
-                            reserva.
+                            {text.chooseExperienceDescription}
                           </p>
                         </div>
                       </div>
@@ -543,16 +757,18 @@ Obrigado!
 
                               <span className="min-w-0 flex-1">
                                 <span className="block pr-4 text-xs font-bold leading-5 text-[#103d32]">
-                                  {experience.title}
+                                  {getExperienceTitle(experience)}
                                 </span>
 
                                 <span className="mt-1.5 block text-[12px] leading-5 text-[#585e5a]">
-                                  {experience.description}
+                                  {isEnglish
+                                    ? experience.descriptionEn
+                                    : experience.description}
                                 </span>
 
                                 <span className="mt-2 flex items-center gap-1 text-[11px] font-semibold text-[#a68b36]">
                                   <Clock3 size={15} />
-                                  {experience.duration}
+                                  {text.duration}
                                 </span>
                               </span>
 
@@ -572,7 +788,7 @@ Obrigado!
 
                       {errors.experiences && (
                         <p className="mt-3 text-xs font-medium text-red-600">
-                          {errors.experiences}
+                          {text.errors[errors.experiences]}
                         </p>
                       )}
 
@@ -587,11 +803,11 @@ Obrigado!
 
                         <div>
                           <h3 className="font-serif text-xl font-bold text-[#103d32]">
-                            Quando pretende viajar?
+                            {text.travelDate}
                           </h3>
 
                           <p className="mt-1 text-sm text-[#89948d]">
-                            Indique a data e o número de participantes.
+                            {text.travelDateDescription}
                           </p>
                         </div>
                       </div>
@@ -606,7 +822,7 @@ Obrigado!
                               size={14}
                               className="text-[#a68b36]"
                             />
-                            Data preferencial *
+                            {text.preferredDate} *
                           </label>
 
                           <input
@@ -623,7 +839,7 @@ Obrigado!
 
                           {errors.date && (
                             <p className="mt-2 text-xs text-red-600">
-                              {errors.date}
+                              {text.errors[errors.date]}
                             </p>
                           )}
                         </div>
@@ -637,7 +853,7 @@ Obrigado!
                               size={14}
                               className="text-[#a68b36]"
                             />
-                            Participantes *
+                            {text.participants} *
                           </label>
 
                           <div className="flex min-h-[50px] items-center justify-between rounded-2xl border border-[#dedfd7] px-3">
@@ -645,7 +861,7 @@ Obrigado!
                               type="button"
                               onClick={() => changeParticipants(-1)}
                               disabled={Number(form.participants) <= 1}
-                              aria-label="Diminuir participantes"
+                              aria-label={text.decreaseParticipants}
                               className="flex size-8 items-center justify-center rounded-full bg-[#f5f3ec] text-[#103d32] transition hover:bg-[#d8bd55] disabled:opacity-30"
                             >
                               <Minus size={14} />
@@ -668,7 +884,7 @@ Obrigado!
                               type="button"
                               onClick={() => changeParticipants(1)}
                               disabled={Number(form.participants) >= 100}
-                              aria-label="Aumentar participantes"
+                              aria-label={text.increaseParticipants}
                               className="flex size-8 items-center justify-center rounded-full bg-[#f5f3ec] text-[#103d32] transition hover:bg-[#d8bd55] disabled:opacity-30"
                             >
                               <Plus size={14} />
@@ -677,7 +893,7 @@ Obrigado!
 
                           {errors.participants && (
                             <p className="mt-2 text-xs text-red-600">
-                              {errors.participants}
+                              {text.errors[errors.participants]}
                             </p>
                           )}
                         </div>
@@ -690,7 +906,7 @@ Obrigado!
                       onClick={goToNextStep}
                       className="group mt-9 flex w-full items-center justify-center gap-3 rounded-full bg-[#103d32] px-6 py-5 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-[#103d32]/10 transition hover:bg-[#d8bd55] hover:text-[#103d32]"
                     >
-                      Continuar
+                      {text.continue}
                       <ArrowRight
                         size={17}
                         className="transition-transform group-hover:translate-x-1"
@@ -718,12 +934,11 @@ Obrigado!
 
                       <div>
                         <h3 className="font-serif text-xl font-bold text-[#103d32]">
-                          Os seus dados
+                          {text.customerDetails}
                         </h3>
 
                         <p className="mt-1 text-sm leading-5 text-[#89948d]">
-                          Precisamos de algumas informações para entrar em
-                          contacto consigo e confirmar a reserva.
+                          {text.customerDetailsDescription}
                         </p>
                       </div>
                     </div>
@@ -735,7 +950,7 @@ Obrigado!
                           htmlFor="name"
                           className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-[#52645a]"
                         >
-                          Nome completo *
+                          {text.fullName} *
                         </label>
 
                         <input
@@ -743,7 +958,7 @@ Obrigado!
                           type="text"
                           required
                           autoComplete="name"
-                          placeholder="Ex: Maria Silva"
+                          placeholder={text.namePlaceholder}
                           value={form.name}
                           onChange={(e) =>
                             updateField("name", e.target.value)
@@ -753,7 +968,7 @@ Obrigado!
 
                         {errors.name && (
                           <p className="mt-2 text-xs text-red-600">
-                            {errors.name}
+                            {text.errors[errors.name]}
                           </p>
                         )}
                       </div>
@@ -783,7 +998,7 @@ Obrigado!
 
                         {errors.email && (
                           <p className="mt-2 text-xs text-red-600">
-                            {errors.email}
+                            {text.errors[errors.email]}
                           </p>
                         )}
                       </div>
@@ -795,12 +1010,12 @@ Obrigado!
                           className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#52645a]"
                         >
                           <Phone size={13} className="text-[#a68b36]" />
-                          Número WhatsApp *
+                          {text.whatsappNumber} *
                         </label>
 
                         <div className="flex min-h-[54px] w-full overflow-hidden rounded-2xl border border-[#dedfd7] bg-white transition focus-within:border-[#103d32] focus-within:ring-4 focus-within:ring-[#103d32]/5">
                           <select
-                            aria-label="Indicativo do país"
+                            aria-label={text.countryCallingCode}
                             value={phoneCountryCode}
                             onChange={(e) =>
                               setPhoneCountryCode(e.target.value)
@@ -812,7 +1027,9 @@ Obrigado!
                                 key={`${country.country}-${country.code}-${index}`}
                                 value={country.code}
                               >
-                                {country.flag} {country.country} ({country.code})
+                                {country.flag}{" "}
+                                {text.countries[country.country]}{" "}
+                                ({country.code})
                               </option>
                             ))}
                           </select>
@@ -834,13 +1051,12 @@ Obrigado!
 
                         {errors.phone && (
                           <p className="mt-2 text-xs text-red-600">
-                            {errors.phone}
+                            {text.errors[errors.phone]}
                           </p>
                         )}
 
                         <p className="mt-2 text-[10px] text-[#89948d]">
-                          Selecione o país e introduza o seu número de
-                          WhatsApp.
+                          {text.countryPrompt}
                         </p>
                       </div>
 
@@ -850,13 +1066,13 @@ Obrigado!
                           htmlFor="message"
                           className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-[#52645a]"
                         >
-                          Pedidos especiais (opcional)
+                          {text.specialRequests} ({text.optional})
                         </label>
 
                         <textarea
                           id="message"
                           rows={4}
-                          placeholder="Alojamento, horários preferidos, necessidades especiais ou outras informações..."
+                          placeholder={text.specialRequestsPlaceholder}
                           value={form.message}
                           onChange={(e) =>
                             updateField("message", e.target.value)
@@ -874,7 +1090,7 @@ Obrigado!
                         className="flex w-full items-center justify-center gap-2 rounded-full border border-[#103d32]/20 px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#103d32] transition hover:bg-[#f5f3ec] sm:w-1/3"
                       >
                         <ArrowLeft size={16} />
-                        Voltar
+                        {text.back}
                       </button>
 
                       <button
@@ -882,7 +1098,7 @@ Obrigado!
                         onClick={goToNextStep}
                         className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#103d32] px-6 py-5 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition hover:bg-[#d8bd55] hover:text-[#103d32] sm:flex-1"
                       >
-                        Rever reserva
+                        {text.reviewBooking}
                         <ArrowRight
                           size={17}
                           className="transition-transform group-hover:translate-x-1"
@@ -911,12 +1127,11 @@ Obrigado!
 
                       <div>
                         <h3 className="font-serif text-xl font-bold text-[#103d32]">
-                          Revise a sua reserva
+                          {text.reviewTitle}
                         </h3>
 
                         <p className="mt-1 text-sm leading-5 text-[#4f5250]">
-                          Confirme se todos os dados estão corretos antes de
-                          enviar o pedido.
+                          {text.reviewDescription}
                         </p>
                       </div>
                     </div>
@@ -926,7 +1141,7 @@ Obrigado!
                       <div>
                         <div className="flex items-center justify-between gap-3">
                           <p className="text-[10px] font-bold uppercase tracking-wider text-black">
-                            Experiências selecionadas
+                            {text.selectedExperiences}
                           </p>
 
                           <button
@@ -937,7 +1152,7 @@ Obrigado!
                             }}
                             className="text-[12px] font-bold text-[#a68b36] hover:underline"
                           >
-                            Editar
+                            {text.edit}
                           </button>
                         </div>
 
@@ -951,7 +1166,7 @@ Obrigado!
                                 size={15}
                                 className="mt-0.5 shrink-0 text-[#b58b35]"
                               />
-                              {item.title}
+                              {getExperienceTitle(item)}
                             </div>
                           ))}
                         </div>
@@ -961,7 +1176,7 @@ Obrigado!
                       <div className="border-t border-[#103d32]/10 pt-4">
                         <div className="flex items-center justify-between gap-3">
                           <p className="text-[10px] font-bold uppercase tracking-wider text-black">
-                            Data e participantes
+                            {text.dateAndParticipants}
                           </p>
 
                           <button
@@ -972,14 +1187,14 @@ Obrigado!
                             }}
                             className="text-[12px] font-bold text-[#a68b36] hover:underline"
                           >
-                            Editar
+                            {text.edit}
                           </button>
                         </div>
 
                         <div className="mt-3 grid gap-3 sm:grid-cols-2">
                           <div>
                             <p className="text-[10px] text-black">
-                              Data preferencial
+                              {text.preferredDate}
                             </p>
 
                             <p className="mt-1 text-sm font-bold text-[#103d32]">
@@ -989,7 +1204,7 @@ Obrigado!
 
                           <div>
                             <p className="text-[10px] text-black">
-                              Participantes
+                              {text.participants}
                             </p>
 
                             <p className="mt-1 text-sm font-bold text-[#103d32]">
@@ -1003,7 +1218,7 @@ Obrigado!
                       <div className="border-t border-[#103d32]/10 pt-4">
                         <div className="flex items-center justify-between gap-3">
                           <p className="text-[10px] font-bold uppercase tracking-wider text-black">
-                            Dados do cliente
+                            {text.customerData}
                           </p>
 
                           <button
@@ -1014,13 +1229,13 @@ Obrigado!
                             }}
                             className="text-[12px] font-bold text-[#a68b36] hover:underline"
                           >
-                            Editar
+                            {text.edit}
                           </button>
                         </div>
 
                         <div className="mt-3 space-y-2 text-sm text-[#103d32]">
                           <p>
-                            Nome: <strong>{form.name}</strong>
+                            {text.name}: <strong>{form.name}</strong>
                           </p>
 
                           <p>
@@ -1028,7 +1243,7 @@ Obrigado!
                           </p>
 
                           <p>
-                            WhatsApp:{" "}
+                            {text.whatsapp}:{" "}
                             <strong>
                               {phoneCountryCode}{" "}
                               {form.phone}
@@ -1040,12 +1255,12 @@ Obrigado!
                       {/* PEDIDOS ESPECIAIS */}
                       <div className="border-t border-[#103d32]/10 pt-4">
                         <p className="text-[10px] font-bold uppercase tracking-wider text-black">
-                          Pedidos especiais
+                          {text.specialRequestsSection}
                         </p>
 
                         <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#103d32]">
                           {form.message.trim() ||
-                            "Sem informações adicionais."}
+                            text.noAdditionalInfo}
                         </p>
                       </div>
                     </div>
@@ -1058,10 +1273,7 @@ Obrigado!
                       />
 
                       <p className="text-[11px] leading-5 text-[#78847d]">
-                        O envio deste pedido não representa uma confirmação
-                        automática da reserva. A equipa J&Tour entrará em
-                        contacto para confirmar a disponibilidade e o
-                        orçamento.
+                        {text.requestNotice}
                       </p>
                     </div>
 
@@ -1073,7 +1285,7 @@ Obrigado!
                         className="flex w-full items-center justify-center gap-2 rounded-full border border-[#103d32]/20 px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#103d32] transition hover:bg-[#f5f3ec] sm:w-1/3"
                       >
                         <ArrowLeft size={16} />
-                        Voltar
+                        {text.back}
                       </button>
 
                       <motion.button
@@ -1084,7 +1296,7 @@ Obrigado!
                       >
                         <MessageCircle size={18} />
 
-                        Enviar pedido pelo WhatsApp
+                        {text.sendWhatsapp}
 
                         <ArrowRight
                           size={16}
@@ -1100,12 +1312,12 @@ Obrigado!
               <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#103d32]/10 pt-5 text-center text-[10px] text-[#89948d]">
                 <span className="flex items-center gap-1.5 text-xs">
                   <ShieldCheck size={20} className="text-[#a68b36]" />
-                  Pedido sujeito a confirmação
+                  {text.requestSubjectToConfirmation}
                 </span>
 
                 <span className="flex items-center gap-1.5 text-xs">
                   <MessageCircle size={20} className="text-[#a68b36]" />
-                  Atendimento direto
+                  {text.directSupport}
                 </span>
               </div>
             </form>
